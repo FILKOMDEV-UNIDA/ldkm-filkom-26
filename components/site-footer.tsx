@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WalkerStrip } from "@/components/walker-strip";
 
 const columns = [
   {
@@ -35,14 +36,7 @@ export function SiteFooter() {
   return (
     <footer id="footer" className="w-full bg-dark px-5 pb-7 sm:px-10 lg:px-20">
       <div className="mx-auto w-full max-w-[1280px]">
-        <img
-          src="/walker-strip.svg"
-          alt=""
-          aria-hidden="true"
-          width={1280}
-          height={88}
-          className="h-[88px] w-full"
-        />
+        <WalkerStrip />
 
         <div className="flex flex-col justify-between gap-10 pb-8 pt-10 lg:flex-row lg:gap-10 lg:pt-0">
           <div className="flex w-full flex-col items-start gap-3 lg:w-[380px] lg:shrink-0">
