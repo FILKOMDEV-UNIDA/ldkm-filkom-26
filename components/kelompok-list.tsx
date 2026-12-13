@@ -1,0 +1,371 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  ArrowDownNarrowWide,
+  ArrowRight,
+  ChevronDown,
+  MessageCircle,
+  Search,
+  UserRoundCheck,
+  X,
+} from "lucide-react";
+import {
+  formatWhatsApp,
+  kelompokList,
+  type Kelompok,
+  mentorList,
+} from "@/lib/kelompok";
+
+const rowGrid =
+  "grid grid-cols-[32px_minmax(0,1fr)_26px] items-center gap-x-[10px] sm:grid-cols-[44px_minmax(0,180px)_150px_26px] sm:gap-x-[14px] lg:grid-cols-[44px_180px_150px_170px_minmax(0,1fr)_26px]";
+
+const sorts = [
+  { value: "asc", label: "Urut 01—10" },
+  { value: "desc", label: "Urut 10—01" },
+];
+
+type FilterSelectProps = {
+  icon: typeof UserRoundCheck;
+  label: string;
+  ariaLabel: string;
+  value: string;
+  options: { value: string; label: string }[];
+  onChange: (value: string) => void;
+};
+
+function FilterSelect({
+  icon: Icon,
+  label,
+  ariaLabel,
+  value,
+  options,
+  onChange,
+}: FilterSelectProps) {
+  return (
+    <div className="relative flex w-fit shrink-0 items-center gap-2 rounded-[3px] bg-surface px-[14px] py-[11px] outline outline-2 outline-line [outline-offset:-1px] transition-colors focus-within:outline-forest">
+      <Icon aria-hidden="true" className="h-[14px] w-[14px] shrink-0 text-forest" />
+      <span className="whitespace-nowrap font-body text-[13px] font-semibold text-ink">
+        {label}
+      </span>
+      <ChevronDown aria-hidden="true" className="h-[13px] w-[13px] shrink-0 text-muted" />
+      <select
+        aria-label={ariaLabel}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+function KelompokDialog({
+  group,
+  onClose,
+}: {
+  group: Kelompok;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+      previouslyFocused?.focus();
+    };
+  }, [onClose]);
+
+  const waHref = `https://wa.me/${group.wa}?text=${encodeURIComponent(
+    `Halo Kak ${group.mentor}, saya peserta LDKM FILKOM 2026 dari kelompok ${group.name}. Saya mau tanya soal kelompok kami.`,
+  )}`;
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#0B120D]/70 p-4"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="kelompok-dialog-title"
+        onClick={(event) => event.stopPropagation()}
+        className="my-auto flex max-h-[calc(100vh-2rem)] w-full max-w-[520px] flex-col overflow-hidden rounded-[4px] bg-surface shadow-pixel outline outline-2 outline-ink [outline-offset:-1px]"
+      >
+        <div className="flex flex-col gap-4 bg-dark p-5">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="font-label text-[9px] text-lime">
+                KELOMPOK {group.no}
+              </p>
+              <h2
+                id="kelompok-dialog-title"
+                className="mt-1 truncate font-display text-[30px] font-semibold leading-none text-on-dark"
+              >
+                {group.name}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              autoFocus
+              aria-label="Tutup detail kelompok"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-dark-2 text-on-dark-muted outline outline-2 outline-line-dark transition-colors [outline-offset:-1px] hover:text-lime focus-visible:outline-lime"
+            >
+              <X aria-hidden="true" className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="flex flex-col gap-3 rounded-[3px] bg-card-dark p-[14px] outline outline-2 outline-line-dark [outline-offset:-1px]">
+            <div className="flex items-center gap-3">
+              <span
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] font-label text-[10px] text-ink ${
+                  group.accent === "lime" ? "bg-lime" : "bg-sun"
+                }`}
+              >
+                {group.initials}
+              </span>
+              <div className="min-w-0">
+                <p className="font-label text-[7px] text-on-dark-muted">
+                  MENTOR KELOMPOK
+                </p>
+                <p className="truncate font-body text-[14px] font-semibold text-on-dark">
+                  {group.mentor}
+                </p>
+                <p className="font-body text-[11px] text-on-dark-muted">
+                  {formatWhatsApp(group.wa)}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="flex w-full items-center justify-center gap-2 rounded-[2px] bg-lime px-4 py-[11px] font-body text-[13px] font-bold text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
+            >
+              <MessageCircle aria-hidden="true" className="h-4 w-4" />
+              Chat mentor via WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3 overflow-y-auto p-5">
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-label text-[9px] text-forest">DAFTAR ANGGOTA</p>
+            <p className="font-label text-[8px] text-muted">
+              {group.members.length} ORANG
+            </p>
+          </div>
+
+          <ul className="flex flex-col">
+            {group.members.map((member, index) => (
+              <li
+                key={member}
+                className="flex items-center gap-3 border-b border-[#EDF1E7] py-[10px] last:border-b-0"
+              >
+                <span className="font-label text-[8px] text-muted">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="flex-1 font-body text-[13px] text-ink">
+                  {member}
+                </span>
+                {index === 0 ? (
+                  <span className="rounded-[2px] bg-chip px-2 py-[4px] font-label text-[7px] text-forest">
+                    KETUA
+                  </span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
+  const [query, setQuery] = useState(initialQuery);
+  const [mentor, setMentor] = useState("all");
+  const [sort, setSort] = useState("asc");
+  const [activeGroup, setActiveGroup] = useState<Kelompok | null>(null);
+  const closeDialog = useCallback(() => setActiveGroup(null), []);
+
+  const mentorOptions = useMemo(
+    () => [
+      { value: "all", label: "Semua mentor" },
+      ...mentorList.map((name) => ({ value: name, label: name })),
+    ],
+    [],
+  );
+
+  const groups = useMemo(() => {
+    const keyword = query.trim().toLowerCase();
+
+    const filtered = kelompokList.filter((group) => {
+      if (mentor !== "all" && group.mentor !== mentor) return false;
+      if (!keyword) return true;
+
+      return [group.name, group.no, group.mentor, ...group.members]
+        .join(" ")
+        .toLowerCase()
+        .includes(keyword);
+    });
+
+    return sort === "desc" ? [...filtered].reverse() : filtered;
+  }, [mentor, query, sort]);
+
+  const mentorLabel =
+    mentorOptions.find((option) => option.value === mentor)?.label ?? "Semua mentor";
+  const sortLabel = sorts.find((option) => option.value === sort)?.label ?? sorts[0].label;
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-[10px] sm:flex-row sm:items-center">
+        <div className="flex w-full items-center gap-[10px] rounded-[3px] bg-surface px-[14px] py-[11px] outline outline-2 outline-line [outline-offset:-1px] transition-colors focus-within:outline-forest">
+          <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-muted" />
+          <label htmlFor="group-search" className="sr-only">
+            Cari nama anggota, kelompok, atau mentor
+          </label>
+          <input
+            id="group-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="cari nama anggota, kelompok, atau mentor..."
+            className="w-full min-w-0 bg-transparent font-body text-[13.5px] text-ink outline-none placeholder:text-[#9AAB98]"
+          />
+        </div>
+
+        <FilterSelect
+          icon={UserRoundCheck}
+          label={mentorLabel}
+          ariaLabel="Filter berdasarkan mentor"
+          value={mentor}
+          options={mentorOptions}
+          onChange={setMentor}
+        />
+
+        <FilterSelect
+          icon={ArrowDownNarrowWide}
+          label={sortLabel}
+          ariaLabel="Urutkan kelompok"
+          value={sort}
+          options={sorts}
+          onChange={setSort}
+        />
+      </div>
+
+      <p aria-live="polite" className="sr-only">
+        {groups.length} kelompok ditampilkan
+      </p>
+
+      <div className="overflow-hidden rounded-[4px] bg-surface shadow-card outline outline-2 outline-line [outline-offset:-1px]">
+        <div className={`${rowGrid} bg-dark px-3 py-3 sm:px-[18px]`}>
+          <span className="font-label text-[8px] text-[#7E9A83]">NO</span>
+          <span className="font-label text-[8px] text-[#7E9A83]">KELOMPOK</span>
+          <span className="hidden font-label text-[8px] text-[#7E9A83] sm:block">
+            MENTOR
+          </span>
+          <span className="hidden font-label text-[8px] text-[#7E9A83] lg:block">
+            KETUA
+          </span>
+          <span className="hidden font-label text-[8px] text-[#7E9A83] lg:block">
+            ANGGOTA KELOMPOK
+          </span>
+          <span aria-hidden="true" className="h-[14px]" />
+        </div>
+
+        {groups.length === 0 ? (
+          <div className="flex flex-col items-start gap-3 px-[18px] py-10">
+            <p className="font-body text-[13px] leading-6 text-muted">
+              Nggak ada kelompok yang cocok dengan pencarianmu. Coba kata kunci
+              lain atau reset filternya.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setMentor("all");
+              }}
+              className="rounded-[2px] bg-chip px-[10px] py-[7px] font-label text-[9px] text-forest transition-colors hover:bg-chip-soft"
+            >
+              Reset filter
+            </button>
+          </div>
+        ) : (
+          groups.map((group, index) => (
+            <button
+              key={group.name}
+              type="button"
+              onClick={() => setActiveGroup(group)}
+              aria-haspopup="dialog"
+              className={`group w-full text-left ${rowGrid} border-b border-[#EDF1E7] px-3 py-[13px] transition-colors hover:bg-[#F1F7E6] focus-visible:outline focus-visible:outline-2 focus-visible:[outline-offset:-2px] focus-visible:outline-forest sm:px-[18px] ${
+                index % 2 === 1 ? "bg-[#FBFDF8]" : ""
+              }`}
+            >
+              <span className="font-label text-[9px] text-muted transition-colors group-hover:text-forest">
+                {group.no}
+              </span>
+
+              <span className="flex min-w-0 flex-col gap-[2px]">
+                <span className="truncate font-display text-[18px] font-semibold leading-none text-ink sm:text-[21px]">
+                  {group.name}
+                </span>
+                <span className="font-label text-[7px] text-muted">
+                  {group.members.length} ANGGOTA
+                </span>
+              </span>
+
+              <span className="hidden items-center gap-[7px] sm:flex">
+                <span
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] font-label text-[7px] text-ink ${
+                    group.accent === "lime" ? "bg-lime" : "bg-sun"
+                  }`}
+                >
+                  {group.initials}
+                </span>
+                <span className="truncate font-body text-[13px] font-semibold text-ink">
+                  {group.mentor}
+                </span>
+              </span>
+
+              <span className="hidden truncate font-body text-[13px] text-ink lg:block">
+                {group.members[0]}
+              </span>
+
+              <span className="hidden font-body text-[12px] leading-[1.6] text-muted lg:block">
+                {group.members.join(" · ")}
+              </span>
+
+              <span className="flex h-[26px] w-[26px] items-center justify-center rounded-[2px] bg-[#F1F5EC] transition-colors group-hover:bg-forest">
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-[13px] w-[13px] text-muted transition-colors group-hover:text-lime"
+                />
+              </span>
+            </button>
+          ))
+        )}
+      </div>
+
+      {activeGroup ? (
+        <KelompokDialog group={activeGroup} onClose={closeDialog} />
+      ) : null}
+    </div>
+  );
+}

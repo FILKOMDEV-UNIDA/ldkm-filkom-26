@@ -23,7 +23,10 @@ const rundown = [
     items: [
       { time: "06.00", agenda: "Kumpul di Gedung F & presensi" },
       { time: "06.30", agenda: "Berangkat bersama menuju camp" },
-      { time: "09.30", agenda: "Tiba di Panorama Pangrango Camp & registrasi" },
+      {
+        time: "09.30",
+        agenda: "Tiba di Camping Gayatri Mountain Adventure & registrasi",
+      },
       { time: "10.00", agenda: "Pembukaan dan sambutan" },
       { time: "11.00", agenda: "Sesi 1 — Beyond Hesitation" },
       { time: "12.00", agenda: "ISHOMA" },
@@ -122,8 +125,8 @@ export default function RundownPage() {
               ))}
             </div>
             <p className="font-body text-[13px] leading-[21px] text-muted">
-              Lokasi kegiatan: Panorama Pangrango Camp, Cipanas, Cianjur.
-              Perjalanan ± 3 jam dari kampus.
+              Lokasi kegiatan: Camping Gayatri Mountain Adventure, Citeko,
+              Cisarua, Kabupaten Bogor. Perjalanan ± 3 jam dari kampus.
             </p>
           </div>
         </section>

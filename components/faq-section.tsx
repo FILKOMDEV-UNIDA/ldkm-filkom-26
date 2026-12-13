@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
@@ -52,7 +52,7 @@ export function FaqSection() {
             berangkat ke camp.
           </p>
           <a
-            href="https://wa.me/628120000911"
+            href="https://wa.me/6285771845907"
             target="_blank"
             rel="noreferrer noopener"
             className="mt-1 font-body text-[13px] font-semibold text-forest transition-colors hover:text-ink"
@@ -65,16 +65,16 @@ export function FaqSection() {
           {faqs.map(({ question, answer }) => (
             <details
               key={question}
-              className="group rounded-[4px] bg-surface shadow-card outline outline-2 outline-line [outline-offset:-1px]"
+              className="group rounded-[4px] bg-surface shadow-card outline outline-2 outline-line transition-[transform,box-shadow,outline-color] duration-200 [outline-offset:-1px] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#C9D8C0] hover:outline-forest/40"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-[18px] [&::-webkit-details-marker]:hidden">
-                <span className="font-body text-[15px] font-semibold leading-6 text-ink">
+                <span className="font-body text-[15px] font-semibold leading-6 text-ink transition-colors duration-200 group-hover:text-forest">
                   {question}
                 </span>
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-chip">
-                  <Plus
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-chip transition-colors duration-200 group-hover:bg-lime">
+                  <ChevronDown
                     aria-hidden="true"
-                    className="h-4 w-4 text-forest transition-transform group-open:rotate-45"
+                    className="h-4 w-4 text-forest transition-transform duration-200 group-open:rotate-180"
                   />
                 </span>
               </summary>

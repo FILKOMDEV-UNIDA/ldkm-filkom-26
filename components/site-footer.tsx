@@ -6,25 +6,25 @@ const columns = [
     title: "JELAJAHI",
     links: [
       { label: "Beranda", href: "/" },
-      { label: "Kelompok", href: "#kelompok" },
-      { label: "Kegiatan", href: "#info" },
+      { label: "Kelompok", href: "/kelompok" },
+      { label: "Kegiatan", href: "/#info" },
       { label: "Rundown", href: "/rundown" },
-      { label: "Notice Board", href: "#footer" },
+      { label: "Notice Board", href: "/#footer" },
     ],
   },
   {
     title: "LOMBA",
     links: [
-      { label: "Lomba Website", href: "#lomba" },
-      { label: "Lomba Debat", href: "#lomba" },
-      { label: "Lomba Pentas Seni", href: "#lomba" },
-      { label: "Ketentuan umum", href: "#info" },
+      { label: "Lomba Website", href: "/#lomba" },
+      { label: "Lomba Debat", href: "/#lomba" },
+      { label: "Lomba Pentas Seni", href: "/#lomba" },
+      { label: "Ketentuan umum", href: "/#info" },
     ],
   },
   {
     title: "BUTUH BANTUAN",
     links: [
-      { label: "Help Center", href: "#faq" },
+      { label: "Help Center", href: "/#faq" },
       { label: "WhatsApp panitia", href: "https://wa.me/628120000911" },
       { label: "Instagram @ldkmfilkom", href: "https://instagram.com/ldkmfilkom" },
       { label: "emergency: 0812-0000-911", href: "tel:08120000911" },
@@ -50,7 +50,8 @@ export function SiteFooter() {
             </div>
             <p className="w-full font-body text-[13px] leading-[22px] text-on-dark-muted">
               Beyond Hesitation, Into Action. Latihan dasar kepemimpinan Fakultas
-              Ilmu Komputer, 01—02 Februari 2026 di Panorama Pangrango Camp.
+              Ilmu Komputer, 01—02 Februari 2026 di Camping Gayatri Mountain
+              Adventure.
             </p>
           </div>
 

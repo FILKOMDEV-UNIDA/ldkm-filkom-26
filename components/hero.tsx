@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
 import { Countdown } from "@/components/countdown";
+import { HeroDiorama } from "@/components/hero-diorama";
 
 export function Hero() {
   return (
@@ -48,15 +48,7 @@ export function Hero() {
         </div>
 
         <div className="w-full shrink-0 lg:w-[520px]">
-          <Image
-            src="/diorama.svg"
-            alt="Ilustrasi pixel camp Panorama Pangrango: tenda oranye, api unggun, dan dua pendaki di antara pegunungan."
-            width={520}
-            height={452}
-            priority
-            unoptimized
-            className="h-auto w-full"
-          />
+          <HeroDiorama />
         </div>
       </div>
     </section>

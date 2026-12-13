@@ -10,6 +10,7 @@ import {
 const lomba = [
   {
     name: "Lomba Website",
+    href: "/lomba/website",
     description:
       "Tantang kreativitas dan kemampuan tim dalam merancang serta membangun sebuah website.",
     tags: ["BUILD YOUR IDEA", "NO FRAMEWORK"],
@@ -18,6 +19,7 @@ const lomba = [
   },
   {
     name: "Lomba Debat",
+    href: "#info",
     description:
       "Sampaikan pendapat, susun argumen, dan latih kemampuan berpikir kritis melalui diskusi dan adu gagasan.",
     tags: ["PRO VS KONTRA", "CRITICAL THINKING"],
@@ -26,6 +28,7 @@ const lomba = [
   },
   {
     name: "Pentas Seni",
+    href: "#info",
     description:
       "Tunjukkan kreativitas dan kekompakan tim melalui penampilan seni yang menarik.",
     tags: ["FREE EXPRESSION", "CREATIVE PERFORMANCE"],
@@ -61,13 +64,13 @@ export function LombaTeaser() {
 
         <div className="grid items-stretch gap-[18px] lg:grid-cols-3">
           {lomba.map(
-            ({ name, description, tags, icon: Icon, iconBg }) => (
+            ({ name, href, description, tags, icon: Icon, iconBg }) => (
               <article
                 key={name}
-                className="flex flex-col items-start gap-[14px] rounded-[4px] bg-dark-2 p-6 outline outline-2 outline-line-dark-2 [outline-offset:-1px]"
+                className="group flex flex-col items-start gap-[14px] rounded-[4px] bg-dark-2 p-6 outline outline-2 outline-line-dark-2 transition-[transform,background-color,outline-color] duration-200 [outline-offset:-1px] hover:-translate-y-0.5 hover:bg-card-dark hover:outline-lime"
               >
                 <span
-                  className={`flex h-[38px] w-[38px] items-center justify-center rounded-[3px] ${iconBg}`}
+                  className={`flex h-[38px] w-[38px] items-center justify-center rounded-[3px] transition-transform duration-200 group-hover:scale-105 ${iconBg}`}
                 >
                   <Icon aria-hidden="true" className="h-[19px] w-[19px] text-ink" />
                 </span>
@@ -88,11 +91,11 @@ export function LombaTeaser() {
                   ))}
                 </div>
                 <Link
-                  href="#info"
+                  href={href}
                   className="mt-auto flex items-center gap-[6px] font-body text-[13px] font-semibold text-on-dark transition-colors hover:text-white"
                 >
                   Baca ketentuan
-                  <ArrowRight aria-hidden="true" className="h-[13px] w-[13px] text-lime" />
+                  <ArrowRight aria-hidden="true" className="h-[13px] w-[13px] text-lime transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               </article>
             ),
