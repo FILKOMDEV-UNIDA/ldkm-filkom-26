@@ -1,15 +1,16 @@
 import { ChevronDown } from "lucide-react";
 
-const faqs = [
+const faqs = 
+[
   {
     question: "Kapan dan di mana LDKM FILKOM 2026 dilaksanakan?",
     answer:
-      "01—02 Februari 2026 di Camping Gayatri Mountain Adventure, Citeko, Cisarua, Kabupaten Bogor. Titik kumpul pukul 06.00 WIB di Gedung F, lalu berangkat bersama pukul 06.30 WIB.",
+      "01—02 Februari 2026 di Camping Gayatri Mountain Adventure, Citeko, Cisarua, Kabupaten Bogor. Titik kumpul pukul 06.00 WIB di depan gedung FILKOM.",
   },
   {
-    question: "Apa saja yang wajib dibawa?",
+    question: "Apakah peserta wajib mengikuti seluruh rangkaian kegiatan?",
     answer:
-      "Pakaian ganti 2 set, jaket, alas kaki trekking, jas hujan, alat mandi, obat pribadi, botol minum, senter, power bank, alat tulis, nametag, dan sleeping bag. Checklist lengkap ada di halaman rundown.",
+      "Ya. Seluruh peserta diwajibkan mengikuti rangkaian kegiatan LDKM dari awal hingga akhir sesuai jadwal yang telah ditentukan panitia.",
   },
   {
     question: "Bagaimana cara mengetahui kelompok saya?",
@@ -17,47 +18,46 @@ const faqs = [
       "Buka halaman Kelompok, lalu cari namamu atau nama kelompok. Di sana tertera daftar anggota dan mentor pendamping setiap kelompok.",
   },
   {
-    question: "Apakah surat izin wajib dikumpulkan?",
-    answer:
-      "Wajib. Unduh surat izin lewat tombol \"Unduh Surat Izin\" di beranda, minta tanda tangan orang tua atau wali, lalu setorkan ke ketua kelompok sebelum hari-H.",
+  question: "Apakah peserta diperbolehkan membawa HP dan alat elektronik lainnya?",
+  answer:
+    "Peserta hanya diperbolehkan membawa HP. Seluruh HP akan dikumpulkan oleh panitia setibanya di lokasi dan dikembalikan setelah seluruh rangkaian LDKM selesai. Peserta tidak diperkenankan membawa laptop, tablet, atau alat elektronik lainnya.",
   },
   {
     question: "Bolehkah membawa kendaraan pribadi?",
     answer:
-      "Peserta berangkat bersama menggunakan transportasi yang disiapkan panitia. Kendaraan pribadi tidak disarankan karena lokasi camp berada di jalan menanjak dan area parkir terbatas.",
+      "Peserta berangkat bersama menggunakan transportasi yang disiapkan panitia. Peserta tidak diperkenankan membawa kendaraan pribadi demi kelancaran dan koordinasi keberangkatan seluruh peserta.",
   },
   {
     question: "Bagaimana jika saya sakit atau punya kondisi khusus?",
     answer:
-      "Informasikan sejak awal ke mentor atau panitia agar penanganan bisa disiapkan. Tetap bawa obat pribadi dan hubungi panitia di nomor darurat bila kondisi memburuk.",
+      "Informasikan sejak awal kepada mentor atau panitia agar penanganan dapat dipersiapkan. Pastikan kondisi kesehatan tetap terpantau selama kegiatan berlangsung.",
   },
-];
+]
 
 export function FaqSection() {
   return (
     <section
       id="faq"
-      className="w-full scroll-mt-[38px] bg-bg px-5 py-16 sm:px-10 lg:px-20 lg:py-20"
+      className="w-full scroll-mt-[38px] bg-dark px-5 py-16 sm:px-10 lg:px-20 lg:py-20"
     >
       <div className="mx-auto grid w-full max-w-[1280px] gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start lg:gap-14">
         <div className="flex flex-col items-start gap-[14px]">
-          <span className="rounded-[2px] bg-chip px-[10px] py-[6px] font-label text-[9px] text-forest">
+          <span className="rounded-[2px] bg-card-dark px-[10px] py-[6px] font-label text-[9px] text-lime">
             FAQ
           </span>
-          <h2 className="max-w-[420px] font-display text-[38px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
-            Masih ada yang bikin ragu?
+          <h2 className="max-w-[420px] font-display text-[38px] font-semibold leading-[1.15] text-on-dark sm:text-[46px] sm:leading-[53px]">
+            Masih ada yang ingin kamu tanyakan?
           </h2>
-          <p className="max-w-[420px] font-body text-[15px] leading-[26px] text-muted">
-            Jawaban singkat untuk pertanyaan yang paling sering muncul sebelum
-            berangkat ke camp.
+          <p className="max-w-[420px] font-body text-[15px] leading-[26px] text-on-dark-muted">
+            Temukan jawaban atas pertanyaan seputar persiapan dan pelaksanaan LDKM sebelum berangkat ke camp.
           </p>
           <a
             href="https://wa.me/6285771845907"
             target="_blank"
             rel="noreferrer noopener"
-            className="mt-1 font-body text-[13px] font-semibold text-forest transition-colors hover:text-ink"
+            className="mt-1 font-body text-[13px] font-semibold text-lime transition-colors hover:text-white"
           >
-            Masih belum terjawab? Chat panitia
+            Masih belum terjawab? Hubungi panitia
           </a>
         </div>
 
@@ -65,20 +65,20 @@ export function FaqSection() {
           {faqs.map(({ question, answer }) => (
             <details
               key={question}
-              className="group rounded-[4px] bg-surface shadow-card outline outline-2 outline-line transition-[transform,box-shadow,outline-color] duration-200 [outline-offset:-1px] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#C9D8C0] hover:outline-forest/40"
+              className="group rounded-[4px] bg-dark-2 outline outline-2 outline-line-dark-2 transition-[transform,background-color,outline-color] duration-200 [outline-offset:-1px] hover:-translate-y-0.5 hover:bg-card-dark hover:outline-lime"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-[18px] [&::-webkit-details-marker]:hidden">
-                <span className="font-body text-[15px] font-semibold leading-6 text-ink transition-colors duration-200 group-hover:text-forest">
+                <span className="font-body text-[15px] font-semibold leading-6 text-on-dark transition-colors duration-200 group-hover:text-lime">
                   {question}
                 </span>
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-chip transition-colors duration-200 group-hover:bg-lime">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-card-dark transition-colors duration-200 group-hover:bg-lime">
                   <ChevronDown
                     aria-hidden="true"
-                    className="h-4 w-4 text-forest transition-transform duration-200 group-open:rotate-180"
+                    className="h-4 w-4 text-lime transition-transform duration-200 group-hover:text-ink group-open:rotate-180"
                   />
                 </span>
               </summary>
-              <p className="px-[18px] pb-[18px] font-body text-[13px] leading-[21px] text-muted">
+              <p className="px-[18px] pb-[18px] font-body text-[13px] leading-[21px] text-on-dark-muted">
                 {answer}
               </p>
             </details>

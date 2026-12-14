@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { barangBawaan } from "@/lib/barang-bawaan";
 
 const tanggal = [
   { label: "HARI", value: "Sabtu — Minggu" },
@@ -50,21 +51,6 @@ const rundown = [
       { time: "13.30", agenda: "Kembali ke kampus" },
     ],
   },
-];
-
-const barangBawaan = [
-  "Pakaian ganti 2 set",
-  "Jaket / pakaian hangat",
-  "Alas kaki trekking",
-  "Jas hujan",
-  "Alat mandi",
-  "Obat pribadi",
-  "Botol minum",
-  "Senter / headlamp",
-  "Power bank",
-  "Alat tulis",
-  "Nametag & atribut kelompok",
-  "Sleeping bag / matras",
 ];
 
 function SectionHeading({

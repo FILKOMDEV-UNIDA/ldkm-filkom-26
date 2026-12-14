@@ -13,7 +13,7 @@ const lomba = [
     href: "/lomba/website",
     description:
       "Tantang kreativitas dan kemampuan tim dalam merancang serta membangun sebuah website.",
-    tags: ["BUILD YOUR IDEA", "NO FRAMEWORK"],
+    tags: ["BUILD YOUR IDEA", "NO AI SLOP"],
     icon: Code,
     iconBg: "bg-lime",
   },
@@ -21,7 +21,7 @@ const lomba = [
     name: "Lomba Debat",
     href: "#info",
     description:
-      "Sampaikan pendapat, susun argumen, dan latih kemampuan berpikir kritis melalui diskusi dan adu gagasan.",
+      "Asah pola pikir kritis dan kemampuan berargumentasi melalui adu gagasan.",
     tags: ["PRO VS KONTRA", "CRITICAL THINKING"],
     icon: MessagesSquare,
     iconBg: "bg-coral",
@@ -41,25 +41,18 @@ export function LombaTeaser() {
   return (
     <section
       id="lomba"
-      className="w-full scroll-mt-[38px] bg-dark px-5 py-14 sm:px-10 lg:px-20 lg:py-20"
+      className="w-full scroll-mt-[38px] bg-bg px-5 py-14 sm:px-10 lg:px-20 lg:py-[72px]"
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-9">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <div className="flex flex-col items-start gap-[14px]">
-            <span className="rounded-[2px] bg-card-dark px-[10px] py-[6px] font-label text-[9px] text-lime">
+            <span className="rounded-[2px] bg-chip px-[10px] py-[6px] font-label text-[9px] text-forest">
               TIGA ARENA
             </span>
-            <h2 className="max-w-[660px] font-display text-[38px] font-semibold leading-[1.15] text-on-dark sm:text-[46px] sm:leading-[53px]">
+            <h2 className="font-display text-[30px] font-semibold leading-[1.15] text-ink sm:text-[34px] lg:whitespace-nowrap lg:text-[38px]">
              Tiga kegiatan, satu pengalaman.
             </h2>
           </div>
-          <Link
-            href="#info"
-            className="flex w-fit items-center gap-2 rounded-[3px] px-[18px] py-3 font-body text-[13px] font-semibold text-on-dark outline outline-2 outline-line-dark [outline-offset:-1px] transition-colors hover:bg-card-dark"
-          >
-            Semua ketentuan
-            <ArrowUpRight aria-hidden="true" className="h-[14px] w-[14px]" />
-          </Link>
         </div>
 
         <div className="grid items-stretch gap-[18px] lg:grid-cols-3">
@@ -67,24 +60,24 @@ export function LombaTeaser() {
             ({ name, href, description, tags, icon: Icon, iconBg }) => (
               <article
                 key={name}
-                className="group flex flex-col items-start gap-[14px] rounded-[4px] bg-dark-2 p-6 outline outline-2 outline-line-dark-2 transition-[transform,background-color,outline-color] duration-200 [outline-offset:-1px] hover:-translate-y-0.5 hover:bg-card-dark hover:outline-lime"
+                className="group flex flex-col items-start gap-[14px] rounded-[4px] bg-surface p-6 shadow-card outline outline-2 outline-line transition-[transform,box-shadow,outline-color] duration-200 [outline-offset:-1px] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#C9D8C0] hover:outline-forest/40"
               >
                 <span
                   className={`flex h-[38px] w-[38px] items-center justify-center rounded-[3px] transition-transform duration-200 group-hover:scale-105 ${iconBg}`}
                 >
                   <Icon aria-hidden="true" className="h-[19px] w-[19px] text-ink" />
                 </span>
-                <h3 className="font-display text-[26px] font-semibold text-on-dark">
+                <h3 className="font-display text-[26px] font-semibold text-ink transition-colors duration-200 group-hover:text-forest">
                   {name}
                 </h3>
-                <p className="font-body text-[14px] leading-6 text-on-dark-muted">
+                <p className="font-body text-[14px] leading-6 text-muted">
                   {description}
                 </p>
                 <div className="flex flex-wrap items-center gap-[6px]">
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-[2px] bg-card-dark-2 px-2 py-[5px] font-label text-[8px] text-lime"
+                      className="rounded-[2px] bg-chip-soft px-2 py-[5px] font-label text-[8px] text-forest"
                     >
                       {tag}
                     </span>
@@ -92,10 +85,10 @@ export function LombaTeaser() {
                 </div>
                 <Link
                   href={href}
-                  className="mt-auto flex items-center gap-[6px] font-body text-[13px] font-semibold text-on-dark transition-colors hover:text-white"
+                  className="mt-auto flex items-center gap-[6px] font-body text-[13px] font-semibold text-forest transition-colors hover:text-ink"
                 >
                   Baca ketentuan
-                  <ArrowRight aria-hidden="true" className="h-[13px] w-[13px] text-lime transition-transform duration-200 group-hover:translate-x-0.5" />
+                  <ArrowRight aria-hidden="true" className="h-[13px] w-[13px] text-forest transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               </article>
             ),

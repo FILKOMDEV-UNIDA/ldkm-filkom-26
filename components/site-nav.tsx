@@ -4,10 +4,10 @@ import Link from "next/link";
 const navItems = [
   { label: "Beranda", href: "/" },
   { label: "Kelompok", href: "/kelompok" },
+  { label: "Rundown", href: "/rundown" },
   { label: "Lomba", href: "/#lomba" },
-  { label: "Kegiatan", href: "/#info" },
-  { label: "Notice Board", href: "/#footer" },
-  { label: "Help Center", href: "/#faq" },
+  { label: "Barang Bawaan", href: "/barang-bawaan" },
+  { label: "Peraturan", href: "/peraturan" },
 ];
 
 export function SiteNav({ activeLabel = "Beranda" }: { activeLabel?: string }) {

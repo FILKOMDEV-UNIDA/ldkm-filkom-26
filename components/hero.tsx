@@ -10,12 +10,10 @@ export function Hero() {
         <div className="flex w-full flex-col items-start gap-[26px] lg:flex-1">
           <div className="flex w-fit items-center gap-2 rounded-[3px] bg-card-dark px-3 py-2 outline outline-1 outline-line-dark [outline-offset:-0.5px]">
             <span className="h-2 w-2 shrink-0 bg-lime" />
-            <span className="font-label text-[13px] text-on-dark">
-              01—02 FEBRUARI 2026
+            <span className="font-label text-[15px] text-on-dark">
+              01—02 FEBRUARI 2027
             </span>
           </div>
-
-          <Countdown />
 
           <h1 className="font-display text-[52px] font-semibold leading-[1.02] text-on-dark sm:text-[64px] lg:text-[74px]">
             <span className="block lg:whitespace-nowrap">Beyond Hesitation,</span>
@@ -25,7 +23,7 @@ export function Hero() {
           </h1>
 
           <p className="max-w-[440px] font-body text-[16px] leading-[27px] text-on-dark-muted">
-           Latihan Dasar Kepemimpinan Mahasiswa 2026
+           Latihan Dasar Kepemimpinan Mahasiswa FILKOM 2026
           </p>
 
           <div className="flex flex-wrap items-center gap-[14px]">
@@ -45,6 +43,8 @@ export function Hero() {
               <Download aria-hidden="true" className="h-[15px] w-[15px]" />
             </a>
           </div>
+
+          <Countdown />
         </div>
 
         <div className="w-full shrink-0 lg:w-[520px]">
