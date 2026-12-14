@@ -18,10 +18,10 @@ export default function BerandaPage() {
           <StatsStrip />
         </div>
         <ThemeSection />
-        <LombaTeaser />
         <KelompokTeaser />
-        <InfoSection />
+        <LombaTeaser />
         <FaqSection />
+        <InfoSection />
       </main>
       <SiteFooter />
     </div>

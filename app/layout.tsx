@@ -26,7 +26,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "LDKM FILKOM 2026 — Beyond Hesitation, Into Action",
   description:
-    "Latihan dasar kepemimpinan Fakultas Ilmu Komputer, 01—02 Februari 2026 di Panorama Pangrango Camp.",
+    "Latihan dasar kepemimpinan Fakultas Ilmu Komputer, 01—02 Februari 2026 di Camping Gayatri Mountain Adventure.",
 };
 
 export default function RootLayout({

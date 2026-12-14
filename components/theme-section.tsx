@@ -45,17 +45,17 @@ export function ThemeSection() {
           {cards.map(({ no, title, description, icon: Icon, iconBg }) => (
             <article
               key={no}
-              className="flex flex-col gap-[14px] rounded-[4px] bg-surface p-[26px] pb-7 shadow-card outline outline-2 outline-line [outline-offset:-1px]"
+              className="group flex flex-col gap-[14px] rounded-[4px] bg-surface p-[26px] pb-7 shadow-card outline outline-2 outline-line transition-[transform,box-shadow,outline-color] duration-200 [outline-offset:-1px] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#C9D8C0] hover:outline-forest/40"
             >
               <div className="flex w-full items-center justify-between">
                 <span className="font-label text-[11px] text-muted">{no}</span>
                 <span
-                  className={`flex h-[34px] w-[34px] items-center justify-center rounded-[2px] ${iconBg}`}
+                  className={`flex h-[34px] w-[34px] items-center justify-center rounded-[2px] transition-transform duration-200 group-hover:scale-105 ${iconBg}`}
                 >
                   <Icon aria-hidden="true" className="h-[17px] w-[17px] text-ink" />
                 </span>
               </div>
-              <h3 className="font-display text-[26px] font-semibold text-ink sm:text-[30px]">
+              <h3 className="font-display text-[26px] font-semibold text-ink transition-colors duration-200 group-hover:text-forest sm:text-[30px]">
                 {title}
               </h3>
               <p className="font-body text-[15px] leading-[26px] text-muted">

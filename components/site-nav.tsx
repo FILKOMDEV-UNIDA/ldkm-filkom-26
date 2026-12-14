@@ -3,14 +3,14 @@ import Link from "next/link";
 
 const navItems = [
   { label: "Beranda", href: "/" },
-  { label: "Kelompok", href: "#kelompok" },
-  { label: "Lomba", href: "#lomba" },
-  { label: "Kegiatan", href: "#info" },
-  { label: "Notice Board", href: "#footer" },
-  { label: "Help Center", href: "#faq" },
+  { label: "Kelompok", href: "/kelompok" },
+  { label: "Rundown", href: "/rundown" },
+  { label: "Lomba", href: "/#lomba" },
+  { label: "Barang Bawaan", href: "/barang-bawaan" },
+  { label: "Peraturan", href: "/peraturan" },
 ];
 
-export function SiteNav() {
+export function SiteNav({ activeLabel = "Beranda" }: { activeLabel?: string }) {
   return (
     <header className="sticky top-0 z-50 bg-dark">
       <nav
@@ -36,7 +36,7 @@ export function SiteNav() {
               key={item.label}
               href={item.href}
               className={
-                item.label === "Beranda"
+                item.label === activeLabel
                   ? "font-body text-[13px] font-medium text-lime"
                   : "font-body text-[13px] font-medium text-on-dark-muted transition-colors hover:text-on-dark"
               }
@@ -47,7 +47,7 @@ export function SiteNav() {
         </div>
 
         <Link
-          href="#kelompok"
+          href="/kelompok"
           className="flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[3px] bg-lime px-3 py-2 font-body text-[11px] font-bold text-ink shadow-pixel-sm transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:px-4 sm:py-[9px] sm:text-[13px]"
         >
           Cari Kelompokku

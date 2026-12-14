@@ -1,33 +1,24 @@
-import Link from "next/link";
+import { Instagram, Linkedin, MessageCircle } from "lucide-react";
+import { WalkerStrip } from "@/components/walker-strip";
 
-const columns = [
+const socials = [
   {
-    title: "JELAJAHI",
-    links: [
-      { label: "Beranda", href: "/" },
-      { label: "Kelompok", href: "#kelompok" },
-      { label: "Kegiatan", href: "#info" },
-      { label: "Rundown", href: "/rundown" },
-      { label: "Notice Board", href: "#footer" },
-    ],
+    label: "Instagram",
+    value: "@ldkm.filkom",
+    href: "https://www.instagram.com/ldkm.filkom?gwpx=Y3FpdTJyZW9uYXRo",
+    icon: Instagram,
   },
   {
-    title: "LOMBA",
-    links: [
-      { label: "Lomba Website", href: "#lomba" },
-      { label: "Lomba Debat", href: "#lomba" },
-      { label: "Lomba Pentas Seni", href: "#lomba" },
-      { label: "Ketentuan umum", href: "#info" },
-    ],
+    label: "LinkedIn",
+    value: "LDKM FILKOM",
+    href: "https://www.linkedin.com/company/ldkm-filkom-unida/",
+    icon: Linkedin,
   },
   {
-    title: "BUTUH BANTUAN",
-    links: [
-      { label: "Help Center", href: "#faq" },
-      { label: "WhatsApp panitia", href: "https://wa.me/628120000911" },
-      { label: "Instagram @ldkmfilkom", href: "https://instagram.com/ldkmfilkom" },
-      { label: "emergency: 0812-0000-911", href: "tel:08120000911" },
-    ],
+    label: "WhatsApp",
+    value: "Panitia LDKM",
+    href: "https://wa.me/6281292452787",
+    icon: MessageCircle,
   },
 ];
 
@@ -35,17 +26,10 @@ export function SiteFooter() {
   return (
     <footer id="footer" className="w-full bg-dark px-5 pb-7 sm:px-10 lg:px-20">
       <div className="mx-auto w-full max-w-[1280px]">
-        <img
-          src="/walker-strip.svg"
-          alt=""
-          aria-hidden="true"
-          width={1280}
-          height={88}
-          className="h-[88px] w-full"
-        />
+        <WalkerStrip />
 
-        <div className="flex flex-col justify-between gap-10 pb-8 pt-10 lg:flex-row lg:gap-10 lg:pt-0">
-          <div className="flex w-full flex-col items-start gap-3 lg:w-[380px] lg:shrink-0">
+        <div className="flex flex-col justify-between gap-10 pb-8 pt-10 lg:flex-row lg:items-end lg:gap-14 lg:pt-0">
+          <div className="flex w-full flex-col items-start gap-3 lg:max-w-[420px]">
             <div className="flex items-center gap-[10px]">
               <span className="flex h-8 w-8 items-center justify-center rounded-[3px] bg-lime font-display text-[15px] font-bold text-ink">
                 LD
@@ -56,51 +40,42 @@ export function SiteFooter() {
             </div>
             <p className="w-full font-body text-[13px] leading-[22px] text-on-dark-muted">
               Beyond Hesitation, Into Action. Latihan dasar kepemimpinan Fakultas
-              Ilmu Komputer, 01—02 Februari 2026 di Panorama Pangrango Camp.
+              Ilmu Komputer, 01—02 Februari 2026 di Camping Gayatri Mountain
+              Adventure.
             </p>
           </div>
 
-          {columns.map((column) => (
-            <div
-              key={column.title}
-              className="flex w-full flex-col items-start gap-[10px] lg:w-[220px] lg:shrink-0"
-            >
-              <h2 className="font-label text-[9px] text-lime">{column.title}</h2>
-              {column.links.map((link) =>
-                link.href.startsWith("http") || link.href.startsWith("tel") ? (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className="font-body text-[13px] text-on-dark-muted transition-colors hover:text-on-dark"
-                    target={link.href.startsWith("http") ? "_blank" : undefined}
-                    rel={
-                      link.href.startsWith("http")
-                        ? "noreferrer noopener"
-                        : undefined
-                    }
-                  >
-                    {link.label}
-                  </a>
-                ) : (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className="font-body text-[13px] text-on-dark-muted transition-colors hover:text-on-dark"
-                  >
-                    {link.label}
-                  </Link>
-                ),
-              )}
+          <div className="flex w-full flex-col items-start gap-3 lg:w-auto lg:items-end">
+            <h2 className="font-label text-[9px] text-lime">HUBUNGI KAMI</h2>
+            <div className="flex w-full flex-wrap gap-2 lg:justify-end">
+              {socials.map(({ label, value, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group flex items-center gap-[10px] rounded-[3px] bg-card-dark px-[14px] py-[10px] outline outline-1 outline-line-dark transition-colors [outline-offset:-1px] hover:bg-dark-2 hover:outline-lime"
+                >
+                  <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-[2px] bg-dark">
+                    <Icon aria-hidden="true" className="h-[14px] w-[14px] text-lime" />
+                  </span>
+                  <span className="flex flex-col">
+                    <span className="font-label text-[8px] text-on-dark-muted">
+                      {label}
+                    </span>
+                    <span className="font-body text-[12px] font-semibold text-on-dark">
+                      {value}
+                    </span>
+                  </span>
+                </a>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-card-dark-2 pt-[18px] sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col items-center gap-3 border-t border-card-dark-2 pt-[18px] text-center">
           <p className="font-body text-[12px] text-footer-muted">
-            © 2026 LDKM FILKOM · dibuat sambil nge-camp
-          </p>
-          <p className="font-label text-[9px] text-footer-muted">
-            press start to begin
+            © 2026 LDKM FILKOM 2026
           </p>
         </div>
       </div>
