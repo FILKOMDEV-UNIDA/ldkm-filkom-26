@@ -1,6 +1,6 @@
 const stats = [
   { value: "10", label: "KELOMPOK" },
-  { value: "70", label: "PESERTA" },
+  { value: "69", label: "PESERTA" },
   { value: "10", label: "MENTOR" },
   { value: "2", label: "HARI" },
   { value: "1", label: "PANGRANGO" },

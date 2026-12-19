@@ -1,24 +1,26 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import {
   ArrowDownNarrowWide,
   ArrowRight,
   ChevronDown,
+  Maximize2,
   MessageCircle,
   Search,
+  UserRound,
   UserRoundCheck,
   X,
 } from "lucide-react";
 import {
-  formatWhatsApp,
   kelompokList,
   type Kelompok,
   mentorList,
 } from "@/lib/kelompok";
 
 const rowGrid =
-  "grid grid-cols-[32px_minmax(0,1fr)_26px] items-center gap-x-[10px] sm:grid-cols-[44px_minmax(0,180px)_150px_26px] sm:gap-x-[14px] lg:grid-cols-[44px_180px_150px_170px_minmax(0,1fr)_26px]";
+  "grid grid-cols-[32px_minmax(0,1fr)_26px] items-center gap-x-[10px] sm:grid-cols-[44px_120px_minmax(0,1fr)_26px] sm:gap-x-[14px] lg:grid-cols-[44px_150px_260px_180px_minmax(0,1fr)_26px]";
 
 const sorts = [
   { value: "asc", label: "Urut 01—10" },
@@ -72,12 +74,19 @@ function KelompokDialog({
   group: Kelompok;
   onClose: () => void;
 }) {
+  const [photoZoom, setPhotoZoom] = useState(false);
+
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key !== "Escape") return;
+      if (photoZoom) {
+        setPhotoZoom(false);
+        return;
+      }
+      onClose();
     };
 
     document.body.style.overflow = "hidden";
@@ -88,11 +97,13 @@ function KelompokDialog({
       document.removeEventListener("keydown", handleKeyDown);
       previouslyFocused?.focus();
     };
-  }, [onClose]);
+  }, [onClose, photoZoom]);
 
-  const waHref = `https://wa.me/${group.wa}?text=${encodeURIComponent(
-    `Halo Kak ${group.mentor}, saya peserta LDKM FILKOM 2026 dari kelompok ${group.name}. Saya mau tanya soal kelompok kami.`,
-  )}`;
+  const waHref = group.wa
+    ? `https://wa.me/${group.wa}?text=${encodeURIComponent(
+        `Halo Kak ${group.mentor}, saya peserta LDKM FILKOM 2026 dari kelompok ${group.name}. Saya mau tanya soal kelompok kami.`,
+      )}`
+    : null;
 
   return (
     <div
@@ -109,8 +120,14 @@ function KelompokDialog({
         <div className="flex flex-col gap-4 bg-dark p-5">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="font-label text-[9px] text-lime">
-                KELOMPOK {group.no}
+              <p className="flex items-center gap-2 font-label text-[9px] text-lime">
+                <span
+                  aria-hidden="true"
+                  className="h-2.5 w-2.5 shrink-0 rounded-[2px] outline outline-1 outline-white/25 [outline-offset:-1px]"
+                  style={{ backgroundColor: group.color }}
+                />
+                {group.colorName.toUpperCase()}
+                <span className="text-on-dark-muted">{group.color}</span>
               </p>
               <h2
                 id="kelompok-dialog-title"
@@ -130,38 +147,95 @@ function KelompokDialog({
             </button>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-[3px] bg-card-dark p-[14px] outline outline-2 outline-line-dark [outline-offset:-1px]">
-            <div className="flex items-center gap-3">
-              <span
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] font-label text-[10px] text-ink ${
-                  group.accent === "lime" ? "bg-lime" : "bg-sun"
-                }`}
+          <div className="flex items-stretch gap-4 rounded-[3px] bg-card-dark p-4 outline outline-2 outline-line-dark [outline-offset:-1px]">
+            {group.photo ? (
+              <button
+                type="button"
+                onClick={() => setPhotoZoom(true)}
+                aria-label={`Perbesar foto ${group.mentor}`}
+                className="group/photo relative h-32 w-32 shrink-0 cursor-zoom-in overflow-hidden rounded-[3px] outline outline-2 outline-line-dark transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime [outline-offset:-1px] sm:h-36 sm:w-36"
               >
-                {group.initials}
+                <Image
+                  src={group.photo}
+                  alt={`Foto ${group.mentor}`}
+                  fill
+                  sizes="(max-width: 639px) 128px, 144px"
+                  className="object-cover object-center"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-1 right-1 flex h-5 w-5 items-center justify-center rounded-[2px] bg-dark/70 text-on-dark opacity-0 transition-opacity group-hover/photo:opacity-100"
+                >
+                  <Maximize2 className="h-3 w-3" />
+                </span>
+              </button>
+            ) : (
+              <span
+                aria-hidden="true"
+                className="flex h-32 w-32 shrink-0 items-center justify-center rounded-[3px] bg-dark-2 text-on-dark-muted outline outline-2 outline-line-dark [outline-offset:-1px] sm:h-36 sm:w-36"
+              >
+                <UserRound className="h-10 w-10" />
               </span>
-              <div className="min-w-0">
-                <p className="font-label text-[7px] text-on-dark-muted">
-                  MENTOR KELOMPOK
-                </p>
-                <p className="truncate font-body text-[14px] font-semibold text-on-dark">
-                  {group.mentor}
-                </p>
-                <p className="font-body text-[11px] text-on-dark-muted">
-                  {formatWhatsApp(group.wa)}
-                </p>
-              </div>
-            </div>
+            )}
 
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="flex w-full items-center justify-center gap-2 rounded-[2px] bg-lime px-4 py-[11px] font-body text-[13px] font-bold text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <MessageCircle aria-hidden="true" className="h-4 w-4" />
-              Chat mentor via WhatsApp
-            </a>
+            <div className="flex min-w-0 flex-1 flex-col items-stretch justify-between gap-3">
+              <p className="flex min-w-0 flex-1 items-center justify-center break-words text-center font-body text-[18px] font-semibold leading-snug text-on-dark sm:text-[19px]">
+                {group.mentor}
+              </p>
+
+              {waHref ? (
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-lime px-4 py-[12px] font-body text-[13px] font-bold text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <MessageCircle aria-hidden="true" className="h-[16px] w-[16px] shrink-0" />
+                  <span className="truncate">Chat mentor via WhatsApp</span>
+                </a>
+              ) : (
+                <span className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-dark-2 px-4 py-[12px] font-body text-[13px] font-semibold text-on-dark-muted outline outline-2 outline-line-dark [outline-offset:-1px]">
+                  Nomor mentor menyusul
+                </span>
+              )}
+            </div>
           </div>
+
+          {photoZoom && group.photo ? (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Foto ${group.mentor}`}
+              onClick={(event) => {
+                event.stopPropagation();
+                setPhotoZoom(false);
+              }}
+              className="fixed inset-0 z-[120] flex cursor-zoom-out items-center justify-center bg-black/80 p-5"
+            >
+              <div className="relative max-h-[85vh] max-w-[min(90vw,560px)]">
+                <Image
+                  src={group.photo}
+                  alt={`Foto ${group.mentor}`}
+                  width={1200}
+                  height={1600}
+                  sizes="90vw"
+                  className="h-auto max-h-[85vh] w-auto max-w-full rounded-[4px] object-contain shadow-pixel outline outline-2 outline-line-dark [outline-offset:-1px]"
+                />
+              </div>
+              <button
+                type="button"
+                autoFocus
+                aria-label="Tutup foto"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setPhotoZoom(false);
+                }}
+                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-[2px] bg-dark-2 text-on-dark outline outline-2 outline-line-dark transition-colors hover:text-lime focus-visible:outline-lime"
+              >
+                <X aria-hidden="true" className="h-4 w-4" />
+              </button>
+            </div>
+          ) : null}
         </div>
 
         <div className="flex flex-col gap-3 overflow-y-auto p-5">
@@ -323,25 +397,23 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
               </span>
 
               <span className="flex min-w-0 flex-col gap-[2px]">
-                <span className="truncate font-display text-[18px] font-semibold leading-none text-ink sm:text-[21px]">
-                  {group.name}
+                <span className="flex min-w-0 items-center gap-[7px]">
+                  <span
+                    aria-hidden="true"
+                    className="h-3 w-3 shrink-0 rounded-[2px] outline outline-1 outline-black/15 [outline-offset:-1px]"
+                    style={{ backgroundColor: group.color }}
+                  />
+                  <span className="truncate font-display text-[18px] font-semibold leading-none text-ink sm:text-[21px]">
+                    {group.name}
+                  </span>
                 </span>
                 <span className="font-label text-[7px] text-muted">
                   {group.members.length} ANGGOTA
                 </span>
               </span>
 
-              <span className="hidden items-center gap-[7px] sm:flex">
-                <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] font-label text-[7px] text-ink ${
-                    group.accent === "lime" ? "bg-lime" : "bg-sun"
-                  }`}
-                >
-                  {group.initials}
-                </span>
-                <span className="truncate font-body text-[13px] font-semibold text-ink">
-                  {group.mentor}
-                </span>
+              <span className="hidden min-w-0 truncate font-body text-[13px] font-semibold text-ink sm:block">
+                {group.mentor}
               </span>
 
               <span className="hidden truncate font-body text-[13px] text-ink lg:block">

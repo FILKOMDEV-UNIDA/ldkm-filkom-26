@@ -35,11 +35,11 @@ export function Hero() {
               <ArrowRight aria-hidden="true" className="h-[15px] w-[15px]" />
             </Link>
             <a
-              href="/surat-izin.pdf"
+              href="/Surat%20Pemberitahuan%20Pembayaran%20LDKM%20dan%20Kaderisasi%20Filkom%20Angkatan%202026.pdf"
               download
               className="flex items-center gap-2 rounded-[3px] px-[22px] py-[14px] font-body text-[14px] font-semibold text-on-dark outline outline-2 outline-line-dark [outline-offset:-1px] transition-colors hover:bg-card-dark"
             >
-              Unduh Surat Izin
+              Surat Pembayaran
               <Download aria-hidden="true" className="h-[15px] w-[15px]" />
             </a>
           </div>

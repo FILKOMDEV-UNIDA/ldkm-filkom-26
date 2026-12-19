@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Backpack, Check, Info } from "lucide-react";
+import { ArrowLeft, Backpack, Info } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { BarangBawaanChecklist } from "@/components/barang-bawaan-checklist";
 import {
-  barangBawaan,
-  barangBawaanGroups,
   tipsBarangBawaan,
+  totalBarangBawaan,
+  totalBarangWajib,
 } from "@/lib/barang-bawaan";
 
 export const metadata: Metadata = {
   title: "Barang Bawaan — LDKM FILKOM 2026",
   description:
-    "Checklist barang bawaan LDKM FILKOM 2026: pakaian, perlengkapan pribadi, dan pendukung kegiatan selama dua hari di camp.",
+    "Checklist barang bawaan LDKM FILKOM 2026: perlengkapan individu wajib dan optional, plus perlengkapan kelompok. Bisa diceklis dan tersimpan di perangkat.",
 };
 
 export default function BarangBawaanPage() {
@@ -30,44 +31,19 @@ export default function BarangBawaanPage() {
               Bawa ini, jangan sampai ketinggalan.
             </h1>
             <p className="max-w-[640px] font-body text-[15px] leading-[26px] text-muted">
-              {barangBawaan.length} item wajib selama dua hari kegiatan. Cek
-              semuanya sebelum berangkat supaya nggak ada yang tertinggal di
-              rumah.
+              {totalBarangWajib} item wajib, sisanya optional. Ceklis tiap item
+              yang sudah disiapkan — progresnya tersimpan di perangkatmu.
             </p>
             <div className="flex items-center gap-2 font-body text-[13px] font-semibold text-forest">
               <Backpack aria-hidden="true" className="h-[15px] w-[15px]" />
-              {barangBawaan.length} item &middot; 3 kategori
+              {totalBarangBawaan} item &middot; {totalBarangWajib} wajib
             </div>
           </div>
         </section>
 
         <section className="px-5 pb-6 pt-2 sm:px-10 lg:px-20">
-          <div className="mx-auto flex w-full max-w-[960px] flex-col gap-[18px]">
-            {barangBawaanGroups.map((group) => (
-              <div
-                key={group.title}
-                className="rounded-[4px] bg-surface p-6 shadow-card outline outline-2 outline-line [outline-offset:-1px]"
-              >
-                <h2 className="font-label text-[9px] text-forest">
-                  {group.title}
-                </h2>
-                <ul className="mt-4 grid gap-x-8 gap-y-[10px] sm:grid-cols-2">
-                  {group.items.map((item) => (
-                    <li key={item} className="flex items-center gap-3">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-chip">
-                        <Check
-                          aria-hidden="true"
-                          className="h-[13px] w-[13px] text-forest"
-                        />
-                      </span>
-                      <span className="font-body text-[14px] text-ink">
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="mx-auto w-full max-w-[960px]">
+            <BarangBawaanChecklist />
           </div>
         </section>
 

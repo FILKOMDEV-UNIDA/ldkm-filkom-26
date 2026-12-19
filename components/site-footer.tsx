@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { Instagram, Linkedin, MessageCircle } from "lucide-react";
 import { WalkerStrip } from "@/components/walker-strip";
+import { PANITIA_WHATSAPP_URL } from "@/lib/panitia";
 
 const socials = [
   {
@@ -17,7 +19,7 @@ const socials = [
   {
     label: "WhatsApp",
     value: "Panitia LDKM",
-    href: "https://wa.me/6281292452787",
+    href: PANITIA_WHATSAPP_URL,
     icon: MessageCircle,
   },
 ];
@@ -31,9 +33,13 @@ export function SiteFooter() {
         <div className="flex flex-col justify-between gap-10 pb-8 pt-10 lg:flex-row lg:items-end lg:gap-14 lg:pt-0">
           <div className="flex w-full flex-col items-start gap-3 lg:max-w-[420px]">
             <div className="flex items-center gap-[10px]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-[3px] bg-lime font-display text-[15px] font-bold text-ink">
-                LD
-              </span>
+              <Image
+                src="/ldkm.webp"
+                alt="LDKM FILKOM 2026"
+                width={48}
+                height={48}
+                className="h-10 w-auto object-contain sm:h-12"
+              />
               <span className="font-label text-[11px] text-on-dark">
                 LDKM FILKOM 2026
               </span>

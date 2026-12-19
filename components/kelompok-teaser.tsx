@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   Backpack,
   ListOrdered,
+  ScrollText,
   Search,
   Users,
 } from "lucide-react";
@@ -15,7 +16,7 @@ const groupsRowOne = ["Nexus", "Packet", "Router", "Socket", "Proxy"];
 const groupsRowTwo = [
   "Firewall",
   "Gateway",
-  "Protocol",
+  "Protokol",
   "Ethernet",
   "Topology",
 ];
@@ -33,7 +34,14 @@ const infoItems = [
     value: "Checklist Perlengkapan",
     description: "Siapkan seluruh perlengkapan sebelum keberangkatan.",
     icon: Backpack,
-    href: "/rundown#barang-bawaan",
+    href: "/barang-bawaan",
+  },
+  {
+    label: "PERATURAN",
+    value: "Tata tertib selama LDKM",
+    description: "19 aturan soal penampilan, kedisiplinan, kebersihan, dan keselamatan.",
+    icon: ScrollText,
+    href: "/peraturan",
   },
 ];
 
@@ -59,7 +67,7 @@ export function KelompokTeaser() {
             </p>
             <div className="flex items-center gap-2 font-body text-[13px] font-semibold text-lime">
               <Users aria-hidden="true" className="h-[15px] w-[15px]" />
-              10 mentor &middot; 70 anggota &middot; 1 tujuan
+              10 mentor &middot; 69 anggota &middot; 1 tujuan
             </div>
           </div>
 
@@ -122,22 +130,13 @@ export function KelompokTeaser() {
         </div>
 
         <div className="flex flex-col gap-6">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="flex flex-col items-start gap-[14px]">
-              <h3 className="max-w-[640px] font-display text-[26px] font-semibold leading-[1.15] text-on-dark sm:text-[30px]">
-               Persiapkan dirimu sebelum kegiatan
-              </h3>
-            </div>
-            <Link
-              href="/rundown"
-              className="flex items-center gap-2 font-body text-[13px] font-semibold text-lime transition-colors hover:text-white"
-            >
-              Lihat rundown
-              <ArrowRight aria-hidden="true" className="h-[14px] w-[14px]" />
-            </Link>
+          <div className="flex flex-col items-start gap-[14px]">
+            <h3 className="max-w-[640px] font-display text-[26px] font-semibold leading-[1.15] text-on-dark sm:text-[30px]">
+             Persiapkan dirimu sebelum kegiatan
+            </h3>
           </div>
 
-          <div className="grid gap-[18px] sm:grid-cols-2">
+          <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
             {infoItems.map(
               ({ label, value, description, icon: Icon, href }) => (
                 <Link
