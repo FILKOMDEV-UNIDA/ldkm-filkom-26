@@ -61,8 +61,7 @@ export default async function KelompokPage({
                 {totalPeserta} orang
               </p>
               <p className="font-body text-[12px] leading-[1.6] text-on-dark-muted">
-                {kelompokList.length} kelompok · 7 anggota · 1 mentor per
-                kelompok
+                {kelompokList.length} kelompok · 1 mentor per kelompok
               </p>
             </div>
           </div>
