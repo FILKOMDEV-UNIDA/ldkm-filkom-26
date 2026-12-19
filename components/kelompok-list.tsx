@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import {
-  ArrowDownNarrowWide,
   ArrowRight,
   ChevronDown,
   Maximize2,
@@ -21,11 +20,6 @@ import {
 
 const rowGrid =
   "grid grid-cols-[32px_minmax(0,1fr)_26px] items-center gap-x-[10px] sm:grid-cols-[44px_120px_minmax(0,1fr)_26px] sm:gap-x-[14px] lg:grid-cols-[44px_150px_260px_180px_minmax(0,1fr)_26px]";
-
-const sorts = [
-  { value: "asc", label: "Urut 01—10" },
-  { value: "desc", label: "Urut 10—01" },
-];
 
 type FilterSelectProps = {
   icon: typeof UserRoundCheck;
@@ -275,7 +269,6 @@ function KelompokDialog({
 export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
   const [query, setQuery] = useState(initialQuery);
   const [mentor, setMentor] = useState("all");
-  const [sort, setSort] = useState("asc");
   const [activeGroup, setActiveGroup] = useState<Kelompok | null>(null);
   const closeDialog = useCallback(() => setActiveGroup(null), []);
 
@@ -290,7 +283,7 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
   const groups = useMemo(() => {
     const keyword = query.trim().toLowerCase();
 
-    const filtered = kelompokList.filter((group) => {
+    return kelompokList.filter((group) => {
       if (mentor !== "all" && group.mentor !== mentor) return false;
       if (!keyword) return true;
 
@@ -299,13 +292,10 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
         .toLowerCase()
         .includes(keyword);
     });
-
-    return sort === "desc" ? [...filtered].reverse() : filtered;
-  }, [mentor, query, sort]);
+  }, [mentor, query]);
 
   const mentorLabel =
     mentorOptions.find((option) => option.value === mentor)?.label ?? "Semua mentor";
-  const sortLabel = sorts.find((option) => option.value === sort)?.label ?? sorts[0].label;
 
   return (
     <div className="flex flex-col gap-4">
@@ -332,15 +322,6 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
           value={mentor}
           options={mentorOptions}
           onChange={setMentor}
-        />
-
-        <FilterSelect
-          icon={ArrowDownNarrowWide}
-          label={sortLabel}
-          ariaLabel="Urutkan kelompok"
-          value={sort}
-          options={sorts}
-          onChange={setSort}
         />
       </div>
 

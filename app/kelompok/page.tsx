@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { KelompokList } from "@/components/kelompok-list";
@@ -28,21 +26,9 @@ export default async function KelompokPage({
         <section className="bg-dark">
           <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-5 pb-12 pt-8 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:gap-14 lg:px-20 lg:pb-[52px] lg:pt-2">
             <div className="flex flex-col items-start gap-[14px]">
-              <div className="flex items-center gap-2">
-                <Link
-                  href="/#kelompok"
-                  className="font-label text-[9px] text-on-dark-muted transition-colors hover:text-on-dark"
-                >
-                  KELOMPOK
-                </Link>
-                <ChevronRight
-                  aria-hidden="true"
-                  className="h-3 w-3 text-[#4E7059]"
-                />
-                <span className="font-label text-[9px] text-lime">
-                  VERSI DAFTAR
-                </span>
-              </div>
+              <span className="rounded-[2px] bg-chip px-[10px] py-[6px] font-label text-[9px] text-forest">
+                KELOMPOK
+              </span>
 
               <h1 className="font-display text-[38px] font-semibold leading-[1.05] text-on-dark sm:text-[46px] lg:text-[58px]">
                 Daftar kelompok.
