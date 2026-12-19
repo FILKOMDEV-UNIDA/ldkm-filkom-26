@@ -90,9 +90,11 @@ function KelompokDialog({
     };
   }, [onClose]);
 
-  const waHref = `https://wa.me/${group.wa}?text=${encodeURIComponent(
-    `Halo Kak ${group.mentor}, saya peserta LDKM FILKOM 2026 dari kelompok ${group.name}. Saya mau tanya soal kelompok kami.`,
-  )}`;
+  const waHref = group.wa
+    ? `https://wa.me/${group.wa}?text=${encodeURIComponent(
+        `Halo Kak ${group.mentor}, saya peserta LDKM FILKOM 2026 dari kelompok ${group.name}. Saya mau tanya soal kelompok kami.`,
+      )}`
+    : null;
 
   return (
     <div
@@ -143,24 +145,32 @@ function KelompokDialog({
                 <p className="font-label text-[7px] text-on-dark-muted">
                   MENTOR KELOMPOK
                 </p>
-                <p className="truncate font-body text-[14px] font-semibold text-on-dark">
+                <p className="break-words font-body text-[14px] font-semibold text-on-dark">
                   {group.mentor}
                 </p>
-                <p className="font-body text-[11px] text-on-dark-muted">
-                  {formatWhatsApp(group.wa)}
-                </p>
+                {group.wa ? (
+                  <p className="font-body text-[11px] text-on-dark-muted">
+                    {formatWhatsApp(group.wa)}
+                  </p>
+                ) : null}
               </div>
             </div>
 
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="flex w-full items-center justify-center gap-2 rounded-[2px] bg-lime px-4 py-[11px] font-body text-[13px] font-bold text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <MessageCircle aria-hidden="true" className="h-4 w-4" />
-              Chat mentor via WhatsApp
-            </a>
+            {waHref ? (
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="flex w-full items-center justify-center gap-2 rounded-[2px] bg-lime px-4 py-[11px] font-body text-[13px] font-bold text-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                Chat mentor via WhatsApp
+              </a>
+            ) : (
+              <span className="flex w-full items-center justify-center gap-2 rounded-[2px] bg-dark-2 px-4 py-[11px] font-body text-[13px] font-semibold text-on-dark-muted outline outline-2 outline-line-dark [outline-offset:-1px]">
+                Nomor mentor menyusul
+              </span>
+            )}
           </div>
         </div>
 

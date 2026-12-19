@@ -10,7 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 
 export default function BerandaPage() {
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-bg">
+    <div className="min-h-screen w-full overflow-x-clip bg-bg">
       <SiteNav />
       <main>
         <div className="flex flex-col lg:min-h-[min(calc(100vh-64px),900px)]">

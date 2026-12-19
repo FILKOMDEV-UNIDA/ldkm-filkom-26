@@ -1,84 +1,170 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Backpack,
-  CalendarDays,
-  Check,
-  ListOrdered,
-} from "lucide-react";
+import { ArrowLeft, ListOrdered } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { barangBawaan } from "@/lib/barang-bawaan";
 
-const tanggal = [
-  { label: "HARI", value: "Sabtu — Minggu" },
-  { label: "TANGGAL", value: "01 — 02 Februari 2026" },
-  { label: "KUMPUL", value: "06.00 WIB, Gedung F" },
-  { label: "BERANGKAT", value: "06.30 WIB bareng" },
-];
+export const metadata: Metadata = {
+  title: "Rundown — LDKM FILKOM 2026",
+  description:
+    "Susunan acara LDKM FILKOM 2026 dua hari: nomor, waktu, kegiatan, pelaksana, dan lokasi tiap sesi.",
+};
 
-const rundown = [
+type RundownItem = {
+  time: string;
+  end?: string;
+  agenda: string;
+  pelaksana: string;
+  lokasi: string;
+};
+
+type RundownDay = {
+  day: string;
+  date: string;
+  items: RundownItem[];
+};
+
+const rundown: RundownDay[] = [
   {
-    day: "HARI 1",
+    day: "Hari ke-1",
     date: "Sabtu, 01 Februari 2026",
     items: [
-      { time: "06.00", agenda: "Kumpul di Gedung F & presensi" },
-      { time: "06.30", agenda: "Berangkat bersama menuju camp" },
+      {
+        time: "06.00",
+        agenda: "Kumpul di Gedung F & presensi",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Depan Gedung FILKOM",
+      },
+      {
+        time: "06.30",
+        agenda: "Berangkat bersama menuju camp",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Perjalanan",
+      },
       {
         time: "09.30",
         agenda: "Tiba di Camping Gayatri Mountain Adventure & registrasi",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Camping Gayatri Mountain Adventure",
       },
-      { time: "10.00", agenda: "Pembukaan dan sambutan" },
-      { time: "11.00", agenda: "Sesi 1 — Beyond Hesitation" },
-      { time: "12.00", agenda: "ISHOMA" },
-      { time: "13.00", agenda: "Sesi 2 — Dasar-dasar kepemimpinan" },
-      { time: "15.00", agenda: "Games & team building" },
-      { time: "17.00", agenda: "ISHOMA" },
-      { time: "19.00", agenda: "Api unggun & refleksi malam" },
-      { time: "21.00", agenda: "Istirahat" },
+      {
+        time: "10.00",
+        agenda: "Pembukaan dan sambutan",
+        pelaksana: "MC & Panitia",
+        lokasi: "Area Camp",
+      },
+      {
+        time: "11.00",
+        agenda: "Sesi 1 — Beyond Hesitation",
+        pelaksana: "Pemateri",
+        lokasi: "Area Camp",
+      },
+      {
+        time: "12.00",
+        agenda: "ISHOMA",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Area Camp",
+      },
+      {
+        time: "13.00",
+        agenda: "Sesi 2 — Dasar-dasar kepemimpinan",
+        pelaksana: "Pemateri",
+        lokasi: "Area Camp",
+      },
+      {
+        time: "15.00",
+        agenda: "Games & team building",
+        pelaksana: "Peserta",
+        lokasi: "Lapangan",
+      },
+      {
+        time: "17.00",
+        agenda: "ISHOMA",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Area Camp",
+      },
+      {
+        time: "19.00",
+        agenda: "Api unggun & refleksi malam",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Lapangan",
+      },
+      {
+        time: "21.00",
+        agenda: "Istirahat",
+        pelaksana: "Peserta",
+        lokasi: "Tenda",
+      },
     ],
   },
   {
-    day: "HARI 2",
+    day: "Hari ke-2",
     date: "Minggu, 02 Februari 2026",
     items: [
-      { time: "05.00", agenda: "Ibadah & senam pagi" },
-      { time: "06.30", agenda: "Sarapan bersama" },
-      { time: "07.30", agenda: "Sesi 3 — Into Action" },
-      { time: "09.00", agenda: "Lomba antar kelompok" },
-      { time: "11.30", agenda: "Penutupan & pengumuman" },
-      { time: "12.30", agenda: "Bersih-bersih lokasi" },
-      { time: "13.30", agenda: "Kembali ke kampus" },
+      {
+        time: "05.00",
+        agenda: "Ibadah & senam pagi",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Area Camp",
+      },
+      {
+        time: "06.30",
+        agenda: "Sarapan bersama",
+        pelaksana: "Peserta",
+        lokasi: "Area Camp",
+      },
+      {
+        time: "07.30",
+        agenda: "Sesi 3 — Into Action",
+        pelaksana: "Pemateri",
+        lokasi: "Area Camp",
+      },
+      {
+        time: "09.00",
+        agenda: "Lomba antar kelompok",
+        pelaksana: "Peserta",
+        lokasi: "Lapangan",
+      },
+      {
+        time: "11.30",
+        agenda: "Penutupan & pengumuman",
+        pelaksana: "MC & Panitia",
+        lokasi: "Area Camp",
+      },
+      {
+        time: "12.30",
+        agenda: "Bersih-bersih lokasi",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Camping Gayatri Mountain Adventure",
+      },
+      {
+        time: "13.30",
+        end: "selesai",
+        agenda: "Kembali ke kampus",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Perjalanan",
+      },
     ],
   },
 ];
 
-function SectionHeading({
-  icon: Icon,
-  children,
-}: {
-  icon: typeof CalendarDays;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="flex h-[34px] w-[34px] items-center justify-center rounded-[3px] bg-dark">
-        <Icon aria-hidden="true" className="h-[17px] w-[17px] text-lime" />
-      </span>
-      <h2 className="font-display text-[26px] font-semibold text-ink sm:text-[30px]">
-        {children}
-      </h2>
-    </div>
-  );
+const totalItems = rundown.reduce((total, day) => total + day.items.length, 0);
+
+function timeRange(item: RundownItem, next?: RundownItem) {
+  if (item.end) return `${item.time} — ${item.end}`;
+  return next ? `${item.time} — ${next.time}` : item.time;
 }
 
 export default function RundownPage() {
+  let runningNo = 0;
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-bg">
-      <SiteNav />
+      <SiteNav activeLabel="Rundown" />
+
       <main className="flex-1">
         <section className="px-5 pb-10 pt-14 sm:px-10 lg:px-20">
-          <div className="mx-auto flex w-full max-w-[960px] flex-col items-start gap-4">
+          <div className="mx-auto flex w-full max-w-[1080px] flex-col items-start gap-4">
             <span className="rounded-[2px] bg-chip px-[10px] py-[6px] font-label text-[9px] text-forest">
               RUNDOWN
             </span>
@@ -86,110 +172,106 @@ export default function RundownPage() {
               Rencana lengkap dua hari.
             </h1>
             <p className="max-w-[640px] font-body text-[15px] leading-[26px] text-muted">
-              Semua yang perlu kamu tahu sebelum berangkat: tanggal dan titik
-              kumpul, susunan acara tiap hari, sampai daftar barang bawaan.
+              Susunan acara LDKM FILKOM 2026 per hari — lengkap dengan waktu,
+              pelaksana, dan lokasi tiap kegiatan.
             </p>
-          </div>
-        </section>
-
-        <section
-          id="tanggal"
-          className="scroll-mt-[96px] px-5 py-6 sm:px-10 lg:px-20"
-        >
-          <div className="mx-auto flex w-full max-w-[960px] flex-col gap-5">
-            <SectionHeading icon={CalendarDays}>Tanggal & titik kumpul</SectionHeading>
-            <div className="grid gap-[18px] rounded-[4px] bg-dark p-[22px] sm:grid-cols-2 lg:grid-cols-4">
-              {tanggal.map(({ label, value }) => (
-                <div key={label} className="flex flex-col gap-[6px]">
-                  <span className="font-label text-[9px] text-on-dark-muted">
-                    {label}
-                  </span>
-                  <span className="font-body text-[15px] font-semibold leading-6 text-on-dark">
-                    {value}
-                  </span>
-                </div>
-              ))}
+            <div className="flex items-center gap-2 font-body text-[13px] font-semibold text-forest">
+              <ListOrdered aria-hidden="true" className="h-[15px] w-[15px]" />
+              {totalItems} kegiatan &middot; 2 hari &middot; 01—02 Februari 2026
             </div>
-            <p className="font-body text-[13px] leading-[21px] text-muted">
-              Lokasi kegiatan: Camping Gayatri Mountain Adventure, Citeko,
-              Cisarua, Kabupaten Bogor. Perjalanan ± 3 jam dari kampus.
-            </p>
           </div>
         </section>
 
         <section
           id="rundown"
-          className="scroll-mt-[96px] px-5 py-6 sm:px-10 lg:px-20"
+          className="scroll-mt-[96px] px-5 pb-6 pt-2 sm:px-10 lg:px-20"
         >
-          <div className="mx-auto flex w-full max-w-[960px] flex-col gap-5">
-            <SectionHeading icon={ListOrdered}>Susunan acara</SectionHeading>
-            <div className="grid gap-[18px] lg:grid-cols-2">
-              {rundown.map(({ day, date, items }) => (
-                <article
-                  key={day}
-                  className="flex flex-col gap-4 rounded-[4px] bg-surface p-6 shadow-card outline outline-2 outline-line [outline-offset:-1px]"
-                >
-                  <div className="flex flex-col gap-1 border-b border-line pb-4">
-                    <span className="font-label text-[9px] text-forest">
-                      {day}
-                    </span>
-                    <h3 className="font-display text-[22px] font-semibold text-ink">
-                      {date}
-                    </h3>
-                  </div>
-                  <ul className="flex flex-col">
-                    {items.map(({ time, agenda }) => (
-                      <li
-                        key={`${time}-${agenda}`}
-                        className="flex items-start gap-4 border-b border-line py-[10px] last:border-b-0 last:pb-0"
-                      >
-                        <span className="w-12 shrink-0 font-label text-[10px] text-forest">
-                          {time}
-                        </span>
-                        <span className="font-body text-[13px] leading-[21px] text-muted">
-                          {agenda}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+          <div className="mx-auto flex w-full max-w-[1080px] flex-col gap-8">
+            {rundown.map(({ day, date, items }) => (
+              <article key={day}>
+                <div className="mb-4 flex flex-col gap-1">
+                  <span className="font-label text-[9px] text-forest">
+                    {day.toUpperCase()}
+                  </span>
+                  <h2 className="font-display text-[22px] font-semibold text-ink sm:text-[26px]">
+                    {date}
+                  </h2>
+                </div>
 
-        <section
-          id="barang-bawaan"
-          className="scroll-mt-[96px] px-5 py-6 sm:px-10 lg:px-20"
-        >
-          <div className="mx-auto flex w-full max-w-[960px] flex-col gap-5">
-            <SectionHeading icon={Backpack}>Barang bawaan</SectionHeading>
-            <div className="rounded-[4px] bg-surface p-6 shadow-card outline outline-2 outline-line [outline-offset:-1px]">
-              <ul className="grid gap-x-8 gap-y-[10px] sm:grid-cols-2">
-                {barangBawaan.map((item) => (
-                  <li key={item} className="flex items-center gap-3">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-chip">
-                      <Check
-                        aria-hidden="true"
-                        className="h-[13px] w-[13px] text-forest"
-                      />
-                    </span>
-                    <span className="font-body text-[14px] text-ink">
-                      {item}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 border-t border-line pt-4 font-body text-[13px] leading-[21px] text-muted">
-                Bawa semuanya dalam satu tas yang mudah dijangkau. Barang
-                berharga sebaiknya dititipkan dan jangan bawa barang berlebihan.
-              </p>
-            </div>
+                <div className="overflow-x-auto rounded-[4px] bg-surface shadow-card outline outline-2 outline-line [outline-offset:-1px]">
+                  <table className="w-full min-w-[760px] border-collapse text-left">
+                    <thead>
+                      <tr className="bg-dark">
+                        <th
+                          scope="col"
+                          className="w-[52px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
+                        >
+                          NO
+                        </th>
+                        <th
+                          scope="col"
+                          className="w-[150px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
+                        >
+                          WAKTU
+                        </th>
+                        <th
+                          scope="col"
+                          className="px-4 py-3 font-label text-[9px] text-[#7E9A83]"
+                        >
+                          KEGIATAN
+                        </th>
+                        <th
+                          scope="col"
+                          className="w-[200px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
+                        >
+                          PELAKSANA / PENGISI ACARA
+                        </th>
+                        <th
+                          scope="col"
+                          className="w-[200px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
+                        >
+                          LOKASI
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {items.map((item, index) => {
+                        runningNo += 1;
+                        return (
+                          <tr
+                            key={`${item.time}-${item.agenda}`}
+                            className={`border-t border-line align-top ${
+                              index % 2 === 1 ? "bg-[#FBFDF8]" : ""
+                            }`}
+                          >
+                            <td className="px-4 py-3 font-label text-[10px] text-muted">
+                              {runningNo}
+                            </td>
+                            <td className="whitespace-nowrap px-4 py-3 font-label text-[10px] leading-relaxed text-forest">
+                              {timeRange(item, items[index + 1])}
+                            </td>
+                            <td className="px-4 py-3 font-body text-[13px] font-semibold leading-[21px] text-ink">
+                              {item.agenda}
+                            </td>
+                            <td className="px-4 py-3 font-body text-[13px] leading-[21px] text-muted">
+                              {item.pelaksana}
+                            </td>
+                            <td className="px-4 py-3 font-body text-[13px] leading-[21px] text-muted">
+                              {item.lokasi}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
         <section className="px-5 pb-20 pt-10 sm:px-10 lg:px-20">
-          <div className="mx-auto w-full max-w-[960px]">
+          <div className="mx-auto w-full max-w-[1080px]">
             <Link
               href="/"
               className="flex w-fit items-center gap-2 rounded-[3px] bg-lime px-[22px] py-[14px] font-body text-[14px] font-bold text-ink shadow-pixel transition-transform hover:-translate-y-0.5 active:translate-y-0"
@@ -200,6 +282,7 @@ export default function RundownPage() {
           </div>
         </section>
       </main>
+
       <SiteFooter />
     </div>
   );

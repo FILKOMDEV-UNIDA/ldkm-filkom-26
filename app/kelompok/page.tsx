@@ -49,8 +49,7 @@ export default async function KelompokPage({
               </h1>
 
               <p className="max-w-[520px] font-body text-[15px] leading-[1.7] text-on-dark-muted">
-                Semua {kelompokList.length} kelompok dalam satu tabel. Buat kamu
-                yang lebih suka scan baris daripada buka kartu satu-satu.
+                Informasi lengkap mengenai kelompok peserta LDKM FILKOM 2026.
               </p>
             </div>
 
@@ -72,11 +71,6 @@ export default async function KelompokPage({
         <section className="bg-bg">
           <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-4 px-5 pb-14 pt-9 sm:px-10 lg:px-20 lg:pb-[56px]">
             <KelompokList key={query ?? ""} initialQuery={query ?? ""} />
-
-            <p className="font-body text-[12.5px] text-muted">
-              Nama peserta masih data sementara. Perubahan resmi cuma lewat
-              Notice Board.
-            </p>
           </div>
         </section>
       </main>

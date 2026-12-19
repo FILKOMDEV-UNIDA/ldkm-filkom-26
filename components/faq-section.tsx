@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { PANITIA_WHATSAPP_URL } from "@/lib/panitia";
 
 const faqs = 
 [
@@ -52,7 +53,7 @@ export function FaqSection() {
             Temukan jawaban atas pertanyaan seputar persiapan dan pelaksanaan LDKM sebelum berangkat ke camp.
           </p>
           <a
-            href="https://wa.me/6285771845907"
+            href={PANITIA_WHATSAPP_URL}
             target="_blank"
             rel="noreferrer noopener"
             className="mt-1 font-body text-[13px] font-semibold text-lime transition-colors hover:text-white"
