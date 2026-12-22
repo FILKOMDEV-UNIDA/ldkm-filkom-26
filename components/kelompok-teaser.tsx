@@ -67,7 +67,7 @@ export function KelompokTeaser() {
             </p>
             <div className="flex items-center gap-2 font-body text-[13px] font-semibold text-lime">
               <Users aria-hidden="true" className="h-[15px] w-[15px]" />
-              10 mentor &middot; 68 anggota &middot; 1 tujuan
+              10 kelompok &middot; 68 anggota &middot; 1 tujuan
             </div>
           </div>
 
