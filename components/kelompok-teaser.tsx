@@ -30,11 +30,11 @@ const infoItems = [
     href: "/rundown#rundown",
   },
   {
-    label: "BARANG BAWAAN",
+    label: "PERLENGKAPAN",
     value: "Checklist Perlengkapan",
     description: "Siapkan seluruh perlengkapan sebelum keberangkatan.",
     icon: Backpack,
-    href: "/barang-bawaan",
+    href: "/perlengkapan",
   },
   {
     label: "PERATURAN",

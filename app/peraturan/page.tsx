@@ -7,13 +7,13 @@ import { SiteFooter } from "@/components/site-footer";
 export const metadata: Metadata = {
   title: "Peraturan — LDKM FILKOM 2026",
   description:
-    "Peraturan selama LDKM FILKOM 2026: barang bawaan dan penampilan, kedisiplinan dan sikap, kebersihan dan tanggung jawab, serta kesehatan dan keselamatan.",
+    "Peraturan selama LDKM FILKOM 2026: perlengkapan dan penampilan, kedisiplinan dan sikap, kebersihan dan tanggung jawab, serta kesehatan dan keselamatan.",
 };
 
 const peraturan = [
   {
     huruf: "A",
-    title: "Barang Bawaan dan Penampilan",
+    title: "Perlengkapan dan Penampilan",
     items: [
       "Dilarang membawa atau menggunakan rokok, vape, alkohol, narkoba, serta zat berbahaya lainnya.",
       "Dilarang membawa senjata tajam, korek api, atau benda lain yang berpotensi membahayakan.",
@@ -42,7 +42,7 @@ const peraturan = [
     items: [
       "Wajib menjaga kebersihan lingkungan dan membuang sampah pada tempatnya.",
       "Dilarang merusak, menyalahgunakan, atau menggunakan fasilitas tanpa izin.",
-      "Wajib menjaga barang pribadi dan bertanggung jawab atas barang bawaan masing-masing.",
+      "Wajib menjaga barang pribadi dan bertanggung jawab atas perlengkapan masing-masing.",
       "Wajib menjaga fasilitas dan perlengkapan yang disediakan selama kegiatan.",
     ],
   },

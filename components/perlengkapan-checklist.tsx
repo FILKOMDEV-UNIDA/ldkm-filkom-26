@@ -3,25 +3,28 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
 import {
-  barangBawaanGroups,
-  barangBawaanIds,
-  totalBarangBawaan,
-} from "@/lib/barang-bawaan";
+  perlengkapanGroups,
+  perlengkapanIds,
+  totalPerlengkapan,
+} from "@/lib/perlengkapan";
 
-const STORAGE_KEY = "ldkm-filkom-2026:barang-bawaan:v1";
+const STORAGE_KEY = "ldkm-filkom-2026:perlengkapan:v1";
+const LEGACY_STORAGE_KEY = "ldkm-filkom-2026:barang-bawaan:v1";
 
-export function BarangBawaanChecklist() {
+export function PerlengkapanChecklist() {
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw =
+        window.localStorage.getItem(STORAGE_KEY) ??
+        window.localStorage.getItem(LEGACY_STORAGE_KEY);
       if (!raw) return;
       const parsed: unknown = JSON.parse(raw);
       if (!Array.isArray(parsed)) return;
       const valid = parsed.filter(
         (value): value is string =>
-          typeof value === "string" && barangBawaanIds.includes(value),
+          typeof value === "string" && perlengkapanIds.includes(value),
       );
       setCheckedIds(valid);
     } catch {
@@ -30,13 +33,13 @@ export function BarangBawaanChecklist() {
   }, []);
 
   const checkedCount = useMemo(
-    () => checkedIds.filter((id) => barangBawaanIds.includes(id)).length,
+    () => checkedIds.filter((id) => perlengkapanIds.includes(id)).length,
     [checkedIds],
   );
   const progress =
-    totalBarangBawaan === 0
+    totalPerlengkapan === 0
       ? 0
-      : Math.round((checkedCount / totalBarangBawaan) * 100);
+      : Math.round((checkedCount / totalPerlengkapan) * 100);
 
   const save = (next: string[]) => {
     setCheckedIds(next);
@@ -69,14 +72,14 @@ export function BarangBawaanChecklist() {
               {checkedCount}
               <span className="text-on-dark-muted">
                 {" "}
-                / {totalBarangBawaan}
+                / {totalPerlengkapan}
               </span>
               <span className="ml-3 text-[16px] text-lime">{progress}%</span>
             </p>
             <p className="font-body text-[12px] leading-5 text-on-dark-muted">
-              {checkedCount === totalBarangBawaan
-                ? "Semua sudah diceklis. Tinggal berangkat!"
-                : "Klik item untuk mencentang. Progresnya tersimpan di perangkat ini."}
+              {checkedCount === totalPerlengkapan
+                ? "Semua perlengkapan sudah siap. Sampai bertemu di lokasi!"
+                : "Tandai setiap item setelah selesai disiapkan."}
             </p>
           </div>
 
@@ -95,9 +98,9 @@ export function BarangBawaanChecklist() {
         <div
           role="progressbar"
           aria-valuemin={0}
-          aria-valuemax={totalBarangBawaan}
+          aria-valuemax={totalPerlengkapan}
           aria-valuenow={checkedCount}
-          aria-label="Progres barang bawaan yang sudah diceklis"
+          aria-label="Progres perlengkapan yang sudah diceklis"
           className="mt-4 h-2 w-full overflow-hidden rounded-[2px] bg-card-dark"
         >
           <div
@@ -107,7 +110,7 @@ export function BarangBawaanChecklist() {
         </div>
       </div>
 
-      {barangBawaanGroups.map((group) => {
+      {perlengkapanGroups.map((group) => {
         const groupChecked = group.items.filter((item) =>
           checkedIds.includes(item.id),
         ).length;
