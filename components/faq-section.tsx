@@ -31,7 +31,7 @@ const faqs =
   {
     question: "Bagaimana jika saya sakit atau punya kondisi khusus?",
     answer:
-      "Informasikan sejak awal kepada mentor atau panitia agar penanganan dapat dipersiapkan. Pastikan kondisi kesehatan tetap terpantau selama kegiatan berlangsung.",
+      "Informasikan kondisi kesehatan tertentu kepada mentor atau panitia sebelum kegiatan dan bawa obat-obatan pribadi yang diperlukan. Pastikan kondisi kesehatan tetap terjaga selama kegiatan berlangsung.",
   },
 ]
 
@@ -53,7 +53,7 @@ export function FaqSection() {
             Temukan jawaban atas pertanyaan seputar persiapan dan pelaksanaan LDKM sebelum berangkat ke camp.
           </p>
           <a
-            href={PANITIA_WHATSAPP_URL}
+            href="https://wa.me/6281292452787"
             target="_blank"
             rel="noreferrer noopener"
             className="mt-1 font-body text-[13px] font-semibold text-lime transition-colors hover:text-white"
