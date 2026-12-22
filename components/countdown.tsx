@@ -42,13 +42,13 @@ export function Countdown() {
       <span className="font-label text-[9px] text-on-dark-muted">
         MENUJU HARI-H
       </span>
-      <div className="flex items-center gap-[10px]">
+      <div className="flex items-center gap-2 sm:gap-[10px]">
         {items.map((item) => (
           <div
             key={item.unit}
-            className="flex flex-col items-center gap-[2px] rounded-[3px] border border-line-dark bg-card-dark px-4 py-[10px]"
+            className="flex flex-1 flex-col items-center gap-[2px] rounded-[3px] border border-line-dark bg-card-dark px-2 py-2 sm:flex-none sm:px-4 sm:py-[10px]"
           >
-            <span className="font-display text-[30px] font-semibold tabular-nums text-lime">
+            <span className="font-display text-[24px] font-semibold tabular-nums text-lime sm:text-[30px]">
               {item.value}
             </span>
             <span className="font-label text-[8px] text-on-dark-muted">

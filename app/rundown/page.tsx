@@ -305,8 +305,6 @@ function timeRange(item: RundownItem) {
 }
 
 export default function RundownPage() {
-  let runningNo = 0;
-
   return (
     <div className="flex min-h-screen w-full flex-col bg-bg">
       <SiteNav activeLabel="Rundown" />
@@ -317,16 +315,16 @@ export default function RundownPage() {
             <span className="rounded-[2px] bg-chip px-[10px] py-[6px] font-label text-[9px] text-forest">
               RUNDOWN
             </span>
-            <h1 className="max-w-[720px] font-display text-[38px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
+            <h1 className="max-w-[720px] font-display text-[32px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
               Rencana lengkap dua hari.
             </h1>
             <p className="max-w-[640px] font-body text-[15px] leading-[26px] text-muted">
               Susunan acara LDKM FILKOM 2026 per hari — lengkap dengan waktu,
               pelaksana, dan lokasi tiap kegiatan.
             </p>
-            <div className="flex items-center gap-2 font-body text-[13px] font-semibold text-forest">
-              <ListOrdered aria-hidden="true" className="h-[15px] w-[15px]" />
-              {totalItems} kegiatan &middot; 2 hari &middot; 01—02 Februari 2027
+            <div className="flex flex-wrap items-center gap-2 font-body text-[13px] font-semibold text-forest">
+              <ListOrdered aria-hidden="true" className="h-[15px] w-[15px] shrink-0" />
+              <span>{totalItems} kegiatan &middot; 2 hari &middot; 01—02 Februari 2027</span>
             </div>
           </div>
         </section>
@@ -336,57 +334,100 @@ export default function RundownPage() {
           className="scroll-mt-[96px] px-5 pb-6 pt-2 sm:px-10 lg:px-20"
         >
           <div className="mx-auto flex w-full max-w-[1080px] flex-col gap-8">
-            {rundown.map(({ day, date, items }) => (
-              <article key={day}>
-                <div className="mb-4 flex flex-col gap-1">
-                  <span className="font-label text-[9px] text-forest">
-                    {day.toUpperCase()}
-                  </span>
-                  <h2 className="font-display text-[22px] font-semibold text-ink sm:text-[26px]">
-                    {date}
-                  </h2>
-                </div>
+            {rundown.map(({ day, date, items }, dayIndex) => {
+              const startNo =
+                rundown
+                  .slice(0, dayIndex)
+                  .reduce((total, item) => total + item.items.length, 0) + 1;
 
-                <div className="overflow-x-auto rounded-[4px] bg-surface shadow-card outline outline-2 outline-line [outline-offset:-1px]">
-                  <table className="w-full min-w-[760px] border-collapse text-left">
-                    <thead>
-                      <tr className="bg-dark">
-                        <th
-                          scope="col"
-                          className="w-[52px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
-                        >
-                          NO
-                        </th>
-                        <th
-                          scope="col"
-                          className="w-[150px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
-                        >
-                          WAKTU
-                        </th>
-                        <th
-                          scope="col"
-                          className="px-4 py-3 font-label text-[9px] text-[#7E9A83]"
-                        >
-                          KEGIATAN
-                        </th>
-                        <th
-                          scope="col"
-                          className="w-[200px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
-                        >
-                          PELAKSANA / PENGISI ACARA
-                        </th>
-                        <th
-                          scope="col"
-                          className="w-[200px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
-                        >
-                          LOKASI
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {items.map((item, index) => {
-                        runningNo += 1;
-                        return (
+              return (
+                <article key={day}>
+                  <div className="mb-4 flex flex-col gap-1">
+                    <span className="font-label text-[9px] text-forest">
+                      {day.toUpperCase()}
+                    </span>
+                    <h2 className="font-display text-[20px] font-semibold text-ink sm:text-[26px]">
+                      {date}
+                    </h2>
+                  </div>
+
+                  <div className="flex flex-col gap-3 lg:hidden">
+                    {items.map((item, index) => (
+                      <article
+                        key={`${item.time}-${item.agenda}`}
+                        className="flex flex-col gap-3 rounded-[4px] bg-surface p-4 shadow-card outline outline-2 outline-line [outline-offset:-1px]"
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="rounded-[2px] bg-chip px-2 py-[5px] font-label text-[9px] text-forest">
+                            {timeRange(item)}
+                          </span>
+                          <span className="font-label text-[8px] text-muted">
+                            #{startNo + index}
+                          </span>
+                        </div>
+                        <h3 className="font-body text-[14px] font-semibold leading-[1.5] text-ink">
+                          {item.agenda}
+                        </h3>
+                        <dl className="flex flex-col gap-1.5 border-t border-line pt-3 font-body text-[12.5px] leading-[1.6]">
+                          <div className="flex gap-2">
+                            <dt className="w-[76px] shrink-0 pt-[2px] font-label text-[8px] text-muted">
+                              PELAKSANA
+                            </dt>
+                            <dd className="min-w-0 flex-1 text-muted">
+                              {item.pelaksana}
+                            </dd>
+                          </div>
+                          <div className="flex gap-2">
+                            <dt className="w-[76px] shrink-0 pt-[2px] font-label text-[8px] text-muted">
+                              LOKASI
+                            </dt>
+                            <dd className="min-w-0 flex-1 text-muted">
+                              {item.lokasi}
+                            </dd>
+                          </div>
+                        </dl>
+                      </article>
+                    ))}
+                  </div>
+
+                  <div className="hidden overflow-x-auto rounded-[4px] bg-surface shadow-card outline outline-2 outline-line [outline-offset:-1px] lg:block">
+                    <table className="w-full min-w-[760px] border-collapse text-left">
+                      <thead>
+                        <tr className="bg-dark">
+                          <th
+                            scope="col"
+                            className="w-[52px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
+                          >
+                            NO
+                          </th>
+                          <th
+                            scope="col"
+                            className="w-[150px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
+                          >
+                            WAKTU
+                          </th>
+                          <th
+                            scope="col"
+                            className="px-4 py-3 font-label text-[9px] text-[#7E9A83]"
+                          >
+                            KEGIATAN
+                          </th>
+                          <th
+                            scope="col"
+                            className="w-[200px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
+                          >
+                            PELAKSANA / PENGISI ACARA
+                          </th>
+                          <th
+                            scope="col"
+                            className="w-[200px] px-4 py-3 font-label text-[9px] text-[#7E9A83]"
+                          >
+                            LOKASI
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {items.map((item, index) => (
                           <tr
                             key={`${item.time}-${item.agenda}`}
                             className={`border-t border-line align-top ${
@@ -394,7 +435,7 @@ export default function RundownPage() {
                             }`}
                           >
                             <td className="px-4 py-3 font-label text-[10px] text-muted">
-                              {runningNo}
+                              {startNo + index}
                             </td>
                             <td className="whitespace-nowrap px-4 py-3 font-label text-[10px] leading-relaxed text-forest">
                               {timeRange(item)}
@@ -409,13 +450,13 @@ export default function RundownPage() {
                               {item.lokasi}
                             </td>
                           </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </article>
-            ))}
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -423,7 +464,7 @@ export default function RundownPage() {
           <div className="mx-auto w-full max-w-[1080px]">
             <Link
               href="/"
-              className="flex w-fit items-center gap-2 rounded-[3px] bg-lime px-[22px] py-[14px] font-body text-[14px] font-bold text-ink shadow-pixel transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              className="flex w-full items-center justify-center gap-2 rounded-[3px] bg-lime px-[22px] py-[14px] font-body text-[14px] font-bold text-ink shadow-pixel transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-fit"
             >
               <ArrowLeft aria-hidden="true" className="h-[15px] w-[15px]" />
               Kembali ke Beranda

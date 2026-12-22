@@ -314,7 +314,7 @@ export function WalkerStrip() {
       height={88}
       viewBox="0 0 1280 88"
       aria-hidden="true"
-      className="h-[88px] w-full"
+      className="h-auto w-full"
     >
       <defs>
         <clipPath id="walker-strip-clip">

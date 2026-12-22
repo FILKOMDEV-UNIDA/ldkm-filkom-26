@@ -77,7 +77,7 @@ export default function PeraturanPage() {
             <span className="rounded-[2px] bg-chip px-[10px] py-[6px] font-label text-[9px] text-forest">
               PERATURAN
             </span>
-            <h1 className="max-w-[720px] font-display text-[38px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
+            <h1 className="max-w-[720px] font-display text-[32px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
               Peraturan selama LDKM.
             </h1>
             <p className="font-body text-[15px] leading-[26px] text-muted lg:whitespace-nowrap">
@@ -95,7 +95,7 @@ export default function PeraturanPage() {
             {peraturan.map(({ huruf, title, items }) => (
               <article
                 key={huruf}
-                className="flex flex-col gap-4 rounded-[4px] bg-surface p-6 shadow-card outline outline-2 outline-line [outline-offset:-1px]"
+                className="flex flex-col gap-4 rounded-[4px] bg-surface p-5 shadow-card outline outline-2 outline-line [outline-offset:-1px] sm:p-6"
               >
                 <div className="flex items-center gap-3 border-b border-line pb-4">
                   <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[3px] bg-dark font-label text-[12px] text-lime">
@@ -124,7 +124,7 @@ export default function PeraturanPage() {
               </article>
             ))}
 
-            <article className="flex items-start gap-4 rounded-[4px] bg-dark p-6 sm:p-7 lg:col-span-2">
+            <article className="flex items-start gap-4 rounded-[4px] bg-dark p-5 sm:p-7 lg:col-span-2">
               <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[3px] bg-card-dark">
                 <ShieldAlert
                   aria-hidden="true"
@@ -145,7 +145,7 @@ export default function PeraturanPage() {
           <div className="mx-auto w-full max-w-[960px]">
             <Link
               href="/"
-              className="flex w-fit items-center gap-2 rounded-[3px] bg-lime px-[22px] py-[14px] font-body text-[14px] font-bold text-ink shadow-pixel transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              className="flex w-full items-center justify-center gap-2 rounded-[3px] bg-lime px-[22px] py-[14px] font-body text-[14px] font-bold text-ink shadow-pixel transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-fit"
             >
               <ArrowLeft aria-hidden="true" className="h-[15px] w-[15px]" />
               Kembali ke Beranda

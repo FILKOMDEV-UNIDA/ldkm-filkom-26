@@ -30,9 +30,9 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-[1280px]">
         <WalkerStrip />
 
-        <div className="flex flex-col justify-between gap-10 pb-8 pt-10 lg:flex-row lg:items-end lg:gap-14 lg:pt-0">
+        <div className="flex flex-col gap-6 pb-6 pt-8 sm:gap-8 sm:pb-8 sm:pt-10 lg:flex-row lg:items-start lg:justify-between lg:gap-14 lg:pt-0">
           <div className="flex w-full flex-col items-start gap-3 lg:max-w-[420px]">
-            <div className="flex items-center gap-[10px]">
+            <div className="flex items-center gap-[10px] lg:h-12">
               <Image
                 src="/ldkm.webp"
                 alt="LDKM FILKOM 2026"
@@ -40,39 +40,36 @@ export function SiteFooter() {
                 height={48}
                 className="h-10 w-auto object-contain sm:h-12"
               />
-              <span className="font-label text-[11px] text-on-dark">
+              <span className="font-label text-[13px] text-on-dark">
                 LDKM FILKOM 2026
               </span>
             </div>
-            <p className="w-full font-body text-[13px] leading-[22px] text-on-dark-muted">
-              Beyond Hesitation, Into Action. Latihan dasar kepemimpinan Fakultas
-              Ilmu Komputer, 01—02 Februari 2026 di Camping Gayatri Mountain
-              Adventure.
+            <p className="w-full text-left font-body text-[13px] leading-[23px] text-on-dark-muted sm:text-justify">
+              Latihan dasar kepemimpinan Fakultas Ilmu Komputer,
+              <br />
+              01—02 Februari 2027 di Camping Gayatri Mountain Adventure.
             </p>
           </div>
 
           <div className="flex w-full flex-col items-start gap-3 lg:w-auto lg:items-end">
-            <h2 className="font-label text-[9px] text-lime">HUBUNGI KAMI</h2>
+            <h2 className="font-label text-[13px] text-lime lg:flex lg:h-12 lg:items-center">
+              HUBUNGI KAMI
+            </h2>
             <div className="flex w-full flex-wrap gap-2 lg:justify-end">
-              {socials.map(({ label, value, href, icon: Icon }) => (
+              {socials.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="group flex items-center gap-[10px] rounded-[3px] bg-card-dark px-[14px] py-[10px] outline outline-1 outline-line-dark transition-colors [outline-offset:-1px] hover:bg-dark-2 hover:outline-lime"
+                  aria-label={label}
+                  title={label}
+                  className="group flex h-[46px] w-[46px] items-center justify-center rounded-[3px] bg-card-dark outline outline-1 outline-line-dark transition-colors [outline-offset:-1px] hover:bg-dark-2 hover:outline-lime"
                 >
-                  <span className="flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-[2px] bg-dark">
-                    <Icon aria-hidden="true" className="h-[14px] w-[14px] text-lime" />
-                  </span>
-                  <span className="flex flex-col">
-                    <span className="font-label text-[8px] text-on-dark-muted">
-                      {label}
-                    </span>
-                    <span className="font-body text-[12px] font-semibold text-on-dark">
-                      {value}
-                    </span>
-                  </span>
+                  <Icon
+                    aria-hidden="true"
+                    className="h-[19px] w-[19px] text-lime transition-transform group-hover:-translate-y-0.5"
+                  />
                 </a>
               ))}
             </div>

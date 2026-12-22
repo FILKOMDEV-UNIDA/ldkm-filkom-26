@@ -39,7 +39,7 @@ function FilterSelect({
   onChange,
 }: FilterSelectProps) {
   return (
-    <div className="relative flex w-fit shrink-0 items-center gap-2 rounded-[3px] bg-surface px-[14px] py-[11px] outline outline-2 outline-line [outline-offset:-1px] transition-colors focus-within:outline-forest">
+    <div className="relative flex w-full shrink-0 items-center gap-2 rounded-[3px] bg-surface px-[14px] py-[11px] outline outline-2 outline-line [outline-offset:-1px] transition-colors focus-within:outline-forest sm:w-fit">
       <Icon aria-hidden="true" className="h-[14px] w-[14px] shrink-0 text-forest" />
       <span className="whitespace-nowrap font-body text-[13px] font-semibold text-ink">
         {label}
@@ -101,7 +101,7 @@ function KelompokDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#0B120D]/70 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#0B120D]/70 p-3 sm:p-4"
       onClick={onClose}
     >
       <div
@@ -109,9 +109,9 @@ function KelompokDialog({
         aria-modal="true"
         aria-labelledby="kelompok-dialog-title"
         onClick={(event) => event.stopPropagation()}
-        className="my-auto flex max-h-[calc(100vh-2rem)] w-full max-w-[520px] flex-col overflow-hidden rounded-[4px] bg-surface shadow-pixel outline outline-2 outline-ink [outline-offset:-1px]"
+        className="my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-[520px] flex-col overflow-hidden rounded-[4px] bg-surface shadow-pixel outline outline-2 outline-ink [outline-offset:-1px] sm:max-h-[calc(100vh-2rem)]"
       >
-        <div className="flex flex-col gap-4 bg-dark p-5">
+        <div className="flex flex-col gap-4 bg-dark p-4 sm:p-5">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="flex items-center gap-2 font-label text-[9px] text-lime">
@@ -141,19 +141,19 @@ function KelompokDialog({
             </button>
           </div>
 
-          <div className="flex items-stretch gap-4 rounded-[3px] bg-card-dark p-4 outline outline-2 outline-line-dark [outline-offset:-1px]">
+          <div className="flex flex-col items-center gap-4 rounded-[3px] bg-card-dark p-4 outline outline-2 outline-line-dark [outline-offset:-1px] sm:flex-row sm:items-stretch">
             {group.photo ? (
               <button
                 type="button"
                 onClick={() => setPhotoZoom(true)}
                 aria-label={`Perbesar foto ${group.mentor}`}
-                className="group/photo relative h-32 w-32 shrink-0 cursor-zoom-in overflow-hidden rounded-[3px] outline outline-2 outline-line-dark transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime [outline-offset:-1px] sm:h-36 sm:w-36"
+                className="group/photo relative h-28 w-28 shrink-0 cursor-zoom-in overflow-hidden rounded-[3px] outline outline-2 outline-line-dark transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lime [outline-offset:-1px] sm:h-36 sm:w-36"
               >
                 <Image
                   src={group.photo}
                   alt={`Foto ${group.mentor}`}
                   fill
-                  sizes="(max-width: 639px) 128px, 144px"
+                  sizes="(max-width: 639px) 112px, 144px"
                   className="object-cover object-center"
                 />
                 <span
@@ -166,7 +166,7 @@ function KelompokDialog({
             ) : (
               <span
                 aria-hidden="true"
-                className="flex h-32 w-32 shrink-0 items-center justify-center rounded-[3px] bg-dark-2 text-on-dark-muted outline outline-2 outline-line-dark [outline-offset:-1px] sm:h-36 sm:w-36"
+                className="flex h-28 w-28 shrink-0 items-center justify-center rounded-[3px] bg-dark-2 text-on-dark-muted outline outline-2 outline-line-dark [outline-offset:-1px] sm:h-36 sm:w-36"
               >
                 <UserRound className="h-10 w-10" />
               </span>
@@ -232,7 +232,7 @@ function KelompokDialog({
           ) : null}
         </div>
 
-        <div className="flex flex-col gap-3 overflow-y-auto p-5">
+        <div className="flex flex-col gap-3 overflow-y-auto p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <p className="font-label text-[9px] text-forest">DAFTAR ANGGOTA</p>
             <p className="font-label text-[8px] text-muted">
@@ -310,7 +310,7 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="cari nama anggota, kelompok, atau mentor..."
+            placeholder="cari nama, kelompok, atau mentor..."
             className="w-full min-w-0 bg-transparent font-body text-[13.5px] text-ink outline-none placeholder:text-[#9AAB98]"
           />
         </div>
@@ -390,6 +390,9 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
                 </span>
                 <span className="font-label text-[7px] text-muted">
                   {group.members.length} ANGGOTA
+                </span>
+                <span className="truncate font-body text-[11px] font-semibold text-muted sm:hidden">
+                  {group.mentor}
                 </span>
               </span>
 

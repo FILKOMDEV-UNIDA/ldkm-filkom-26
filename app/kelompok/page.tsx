@@ -30,7 +30,7 @@ export default async function KelompokPage({
                 KELOMPOK
               </span>
 
-              <h1 className="font-display text-[38px] font-semibold leading-[1.05] text-on-dark sm:text-[46px] lg:text-[58px]">
+              <h1 className="font-display text-[32px] font-semibold leading-[1.05] text-on-dark sm:text-[46px] lg:text-[58px]">
                 Daftar kelompok.
               </h1>
 
