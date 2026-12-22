@@ -7,18 +7,18 @@ import { SiteFooter } from "@/components/site-footer";
 export const metadata: Metadata = {
   title: "Peraturan — LDKM FILKOM 2026",
   description:
-    "Peraturan selama LDKM FILKOM 2026: barang bawaan dan penampilan, kedisiplinan dan sikap, kebersihan dan tanggung jawab, serta kesehatan dan keselamatan.",
+    "Peraturan selama LDKM FILKOM 2026: perlengkapan dan penampilan, kedisiplinan dan sikap, kebersihan dan tanggung jawab, serta kesehatan dan keselamatan.",
 };
 
 const peraturan = [
   {
     huruf: "A",
-    title: "Barang Bawaan dan Penampilan",
+    title: "Perlengkapan dan Penampilan",
     items: [
-      "Dilarang membawa atau menggunakan rokok, vape, alkohol, narkoba, serta zat berbahaya lainnya.",
-      "Dilarang membawa senjata tajam, korek api, atau benda lain yang berpotensi membahayakan.",
+      "Dilarang membawa atau menggunakan rokok, vape, alkohol, narkoba, dan zat terlarang lainnya.",
+      "Dilarang membawa senjata tajam, korek api, atau benda lain yang dapat membahayakan keselamatan.",
       "Dilarang membawa laptop, tablet, konsol permainan (game console), speaker, headset berukuran besar, atau kamera profesional.",
-      "Penggunaan make-up dibatasi hanya pada bedak dan lip tint.",
+      "Dilarang menggunakan make-up selama kegiatan berlangsung.",
       "Dilarang mengenakan perhiasan atau aksesori yang tidak diperlukan selama kegiatan.",
     ],
   },
@@ -28,12 +28,12 @@ const peraturan = [
     items: [
       "Wajib mengikuti seluruh rangkaian kegiatan dari awal hingga akhir.",
       "Wajib hadir tepat waktu sesuai jadwal yang telah ditentukan.",
-      "Dilarang menggunakan ponsel selama kegiatan berlangsung tanpa izin panitia.",
-      "Wajib mengikuti arahan dan instruksi panitia selama kegiatan.",
-      "Dilarang meninggalkan lokasi kegiatan atau kelompok tanpa izin panitia.",
-      "Dilarang membuat keributan, mengganggu peserta lain, atau menunjukkan perilaku tidak sopan.",
+      "Seluruh ponsel peserta wajib dikumpulkan kepada mentor masing-masing setelah tiba di lokasi dan akan dikembalikan setelah kegiatan selesai.",
+      "Wajib mematuhi arahan dan instruksi panitia selama kegiatan.",
+      "Dilarang meninggalkan lokasi kegiatan.",
+      "Dilarang membuat keributan, mengganggu peserta lain, atau melakukan tindakan yang mengganggu jalannya kegiatan.",
       "Dilarang melakukan perundungan (bullying), intimidasi, diskriminasi, maupun kekerasan fisik dan verbal.",
-      "Wajib menjaga sikap, tutur kata, dan menghormati seluruh peserta maupun panitia.",
+      "Wajib menjaga sikap, tutur kata, dan saling menghormati sesama peserta maupun panitia.",
     ],
   },
   {
@@ -41,8 +41,8 @@ const peraturan = [
     title: "Kebersihan dan Tanggung Jawab",
     items: [
       "Wajib menjaga kebersihan lingkungan dan membuang sampah pada tempatnya.",
-      "Dilarang merusak, menyalahgunakan, atau menggunakan fasilitas tanpa izin.",
-      "Wajib menjaga barang pribadi dan bertanggung jawab atas barang bawaan masing-masing.",
+      "Dilarang merusak atau menyalahgunakan fasilitas yang tersedia.",
+      "Wajib menjaga barang pribadi dan bertanggung jawab atas perlengkapan masing-masing.",
       "Wajib menjaga fasilitas dan perlengkapan yang disediakan selama kegiatan.",
     ],
   },
@@ -50,8 +50,8 @@ const peraturan = [
     huruf: "D",
     title: "Kesehatan dan Keselamatan",
     items: [
-      "Wajib menjaga kondisi kesehatan dan segera melaporkan kepada panitia apabila mengalami gangguan kesehatan atau keadaan darurat.",
-      "Dilarang melakukan aktivitas di luar agenda yang telah ditentukan tanpa sepengetahuan panitia.",
+      "Wajib menjaga kondisi kesehatan dan segera melapor kepada panitia apabila mengalami gangguan kesehatan atau keadaan darurat.",
+      "Dilarang melakukan aktivitas di luar agenda kegiatan.",
     ],
   },
 ];
@@ -80,15 +80,12 @@ export default function PeraturanPage() {
             <h1 className="max-w-[720px] font-display text-[38px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
               Peraturan selama LDKM.
             </h1>
-            <p className="max-w-[640px] font-body text-[15px] leading-[26px] text-muted">
-              Seluruh peserta LDKM FILKOM 2026 wajib mematuhi peraturan berikut
-              demi menjaga keamanan, ketertiban, kedisiplinan, dan kelancaran
-              kegiatan.
+            <p className="font-body text-[15px] leading-[26px] text-muted lg:whitespace-nowrap">
+              Seluruh peserta wajib mematuhi peraturan berikut demi menjaga keamanan dan kelancaran kegiatan LDKM FILKOM 2026.
             </p>
             <div className="flex items-center gap-2 font-body text-[13px] font-semibold text-forest">
               <ScrollText aria-hidden="true" className="h-[15px] w-[15px]" />
-              {totalPeraturan} peraturan &middot; 4 bagian &middot; berlaku
-              untuk semua peserta
+              {totalPeraturan} peraturan &middot; berlaku untuk semua peserta
             </div>
           </div>
         </section>

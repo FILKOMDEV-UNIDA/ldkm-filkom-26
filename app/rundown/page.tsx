@@ -7,12 +7,12 @@ import { SiteFooter } from "@/components/site-footer";
 export const metadata: Metadata = {
   title: "Rundown — LDKM FILKOM 2026",
   description:
-    "Susunan acara LDKM FILKOM 2026 dua hari: nomor, waktu, kegiatan, pelaksana, dan lokasi tiap sesi.",
+    "Susunan acara LDKM FILKOM 2026 dua hari satu malam",
 };
 
 type RundownItem = {
   time: string;
-  end?: string;
+  end: string;
   agenda: string;
   pelaksana: string;
   lokasi: string;
@@ -27,120 +27,270 @@ type RundownDay = {
 const rundown: RundownDay[] = [
   {
     day: "Hari ke-1",
-    date: "Sabtu, 01 Februari 2026",
+    date: "Senin, 01 Februari 2027",
     items: [
       {
-        time: "06.00",
-        agenda: "Kumpul di Gedung F & presensi",
+        time: "05.30",
+        end: "07.00",
+        agenda: "Persiapan Keberangkatan",
         pelaksana: "Seluruh Peserta & Panitia",
         lokasi: "Depan Gedung FILKOM",
       },
       {
-        time: "06.30",
-        agenda: "Berangkat bersama menuju camp",
+        time: "07.00",
+        end: "09.00",
+        agenda: "Keberangkatan",
         pelaksana: "Seluruh Peserta & Panitia",
         lokasi: "Perjalanan",
       },
       {
+        time: "09.00",
+        end: "09.10",
+        agenda: "Pembukaan",
+        pelaksana: "MC",
+        lokasi: "Aula",
+      },
+      {
+        time: "09.10",
+        end: "09.20",
+        agenda: "Pembacaan Doa dan Ayat Suci Al-Qur'an",
+        pelaksana: "Petugas",
+        lokasi: "Aula",
+      },
+      {
+        time: "09.20",
+        end: "09.25",
+        agenda: "Sambutan Ketua Pelaksana",
+        pelaksana: "Irman Prasetya",
+        lokasi: "Aula",
+      },
+      {
+        time: "09.25",
+        end: "09.30",
+        agenda: "Sambutan Ketua BEM FILKOM",
+        pelaksana: "Arinda Setyo Rini",
+        lokasi: "Aula",
+      },
+      {
         time: "09.30",
-        agenda: "Tiba di Camping Gayatri Mountain Adventure & registrasi",
-        pelaksana: "Seluruh Peserta & Panitia",
-        lokasi: "Camping Gayatri Mountain Adventure",
+        end: "09.35",
+        agenda: "Sambutan Ketua Program Studi",
+        pelaksana: "Ketua Program Studi Ilmu Komputer",
+        lokasi: "Aula",
+      },
+      {
+        time: "09.35",
+        end: "09.40",
+        agenda: "Sambutan Wakil Dekan II",
+        pelaksana: "Aisah Rini Susanti, S.T., M.Kom.",
+        lokasi: "Aula",
+      },
+      {
+        time: "09.40",
+        end: "09.45",
+        agenda: "Sambutan Wakil Dekan I",
+        pelaksana: "Muhammad Encep, S.Kom., M.T.I., MTA.",
+        lokasi: "Aula",
+      },
+      {
+        time: "09.45",
+        end: "09.50",
+        agenda: "Sambutan Dekan FILKOM",
+        pelaksana: "Dr. Ir. H. Himmatul Miftah, M.Si., MPM.",
+        lokasi: "Aula",
+      },
+      {
+        time: "09.50",
+        end: "10.00",
+        agenda: "Penutupan Pembukaan dan Dokumentasi",
+        pelaksana: "MC & Panitia",
+        lokasi: "Aula",
       },
       {
         time: "10.00",
-        agenda: "Pembukaan dan sambutan",
-        pelaksana: "MC & Panitia",
-        lokasi: "Area Camp",
+        end: "10.15",
+        agenda: "Pengarahan Teknis Perlombaan",
+        pelaksana: "Panitia",
+        lokasi: "Aula",
       },
       {
-        time: "11.00",
-        agenda: "Sesi 1 — Beyond Hesitation",
-        pelaksana: "Pemateri",
-        lokasi: "Area Camp",
+        time: "10.15",
+        end: "10.20",
+        agenda: "Persiapan Presentasi Website",
+        pelaksana: "Peserta",
+        lokasi: "Aula",
+      },
+      {
+        time: "10.20",
+        end: "12.00",
+        agenda: "Presentasi Website (Sesi 1)",
+        pelaksana: "Peserta",
+        lokasi: "Aula",
       },
       {
         time: "12.00",
+        end: "13.00",
         agenda: "ISHOMA",
         pelaksana: "Seluruh Peserta & Panitia",
-        lokasi: "Area Camp",
+        lokasi: "Aula",
       },
       {
         time: "13.00",
-        agenda: "Sesi 2 — Dasar-dasar kepemimpinan",
-        pelaksana: "Pemateri",
-        lokasi: "Area Camp",
+        end: "13.50",
+        agenda: "Presentasi Website (Sesi 2)",
+        pelaksana: "Peserta",
+        lokasi: "Aula",
+      },
+      {
+        time: "13.50",
+        end: "13.55",
+        agenda: "Persiapan Lomba Debat",
+        pelaksana: "Peserta",
+        lokasi: "Aula",
+      },
+      {
+        time: "13.55",
+        end: "15.00",
+        agenda: "Lomba Debat (Sesi 1)",
+        pelaksana: "Peserta",
+        lokasi: "Aula",
       },
       {
         time: "15.00",
-        agenda: "Games & team building",
-        pelaksana: "Peserta",
-        lokasi: "Lapangan",
+        end: "15.30",
+        agenda: "Sholat Ashar",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Aula",
       },
       {
-        time: "17.00",
-        agenda: "ISHOMA",
+        time: "15.30",
+        end: "17.45",
+        agenda: "Lomba Debat (Sesi 2)",
+        pelaksana: "Peserta",
+        lokasi: "Aula",
+      },
+      {
+        time: "17.45",
+        end: "18.20",
+        agenda: "Sholat Maghrib",
         pelaksana: "Seluruh Peserta & Panitia",
-        lokasi: "Area Camp",
+        lokasi: "Aula",
+      },
+      {
+        time: "18.20",
+        end: "19.00",
+        agenda: "Makan Malam",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Aula",
       },
       {
         time: "19.00",
-        agenda: "Api unggun & refleksi malam",
+        end: "19.30",
+        agenda: "Sholat Isya",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Aula",
+      },
+      {
+        time: "19.30",
+        end: "20.00",
+        agenda: "Pengenalan Ormawa",
+        pelaksana: "BEM & DPM FILKOM",
+        lokasi: "Aula",
+      },
+      {
+        time: "20.00",
+        end: "20.30",
+        agenda: "Persiapan Pentas Seni",
+        pelaksana: "Peserta",
+        lokasi: "Aula",
+      },
+      {
+        time: "20.30",
+        end: "22.00",
+        agenda: "Pentas Seni",
+        pelaksana: "Peserta",
+        lokasi: "Lapangan",
+      },
+      {
+        time: "22.00",
+        end: "23.00",
+        agenda: "Problem Solving",
         pelaksana: "Seluruh Peserta & Panitia",
         lokasi: "Lapangan",
       },
       {
-        time: "21.00",
+        time: "23.00",
+        end: "04.30",
         agenda: "Istirahat",
-        pelaksana: "Peserta",
+        pelaksana: "Seluruh Peserta & Panitia",
         lokasi: "Tenda",
       },
     ],
   },
   {
     day: "Hari ke-2",
-    date: "Minggu, 02 Februari 2026",
+    date: "Selasa, 02 Februari 2027",
     items: [
       {
-        time: "05.00",
-        agenda: "Ibadah & senam pagi",
+        time: "04.30",
+        end: "05.30",
+        agenda: "Sholat Subuh dan Mengaji",
         pelaksana: "Seluruh Peserta & Panitia",
-        lokasi: "Area Camp",
+        lokasi: "Aula",
+      },
+      {
+        time: "05.30",
+        end: "06.30",
+        agenda: "Persiapan dan Olahraga Pagi",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Lapangan",
       },
       {
         time: "06.30",
-        agenda: "Sarapan bersama",
-        pelaksana: "Peserta",
-        lokasi: "Area Camp",
+        end: "07.00",
+        agenda: "Sarapan",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Aula",
       },
       {
-        time: "07.30",
-        agenda: "Sesi 3 — Into Action",
-        pelaksana: "Pemateri",
-        lokasi: "Area Camp",
-      },
-      {
-        time: "09.00",
-        agenda: "Lomba antar kelompok",
+        time: "07.00",
+        end: "09.30",
+        agenda: "Outbound dan Games",
         pelaksana: "Peserta",
         lokasi: "Lapangan",
       },
       {
-        time: "11.30",
-        agenda: "Penutupan & pengumuman",
-        pelaksana: "MC & Panitia",
+        time: "09.30",
+        end: "10.30",
+        agenda: "Bersih-bersih dan Persiapan Penutupan",
+        pelaksana: "Seluruh Peserta & Panitia",
         lokasi: "Area Camp",
       },
       {
-        time: "12.30",
-        agenda: "Bersih-bersih lokasi",
-        pelaksana: "Seluruh Peserta & Panitia",
-        lokasi: "Camping Gayatri Mountain Adventure",
+        time: "10.30",
+        end: "11.00",
+        agenda: "Pengumuman Pemenang Lomba",
+        pelaksana: "Panitia",
+        lokasi: "Aula",
       },
       {
-        time: "13.30",
-        end: "selesai",
-        agenda: "Kembali ke kampus",
+        time: "11.00",
+        end: "11.30",
+        agenda: "Penutupan Acara",
+        pelaksana: "MC",
+        lokasi: "Aula",
+      },
+      {
+        time: "11.30",
+        end: "12.00",
+        agenda: "Makan Bersama",
+        pelaksana: "Seluruh Peserta & Panitia",
+        lokasi: "Aula",
+      },
+      {
+        time: "12.00",
+        end: "Selesai",
+        agenda: "Kembali ke Kampus",
         pelaksana: "Seluruh Peserta & Panitia",
         lokasi: "Perjalanan",
       },
@@ -150,9 +300,8 @@ const rundown: RundownDay[] = [
 
 const totalItems = rundown.reduce((total, day) => total + day.items.length, 0);
 
-function timeRange(item: RundownItem, next?: RundownItem) {
-  if (item.end) return `${item.time} — ${item.end}`;
-  return next ? `${item.time} — ${next.time}` : item.time;
+function timeRange(item: RundownItem) {
+  return `${item.time} — ${item.end}`;
 }
 
 export default function RundownPage() {
@@ -177,7 +326,7 @@ export default function RundownPage() {
             </p>
             <div className="flex items-center gap-2 font-body text-[13px] font-semibold text-forest">
               <ListOrdered aria-hidden="true" className="h-[15px] w-[15px]" />
-              {totalItems} kegiatan &middot; 2 hari &middot; 01—02 Februari 2026
+              {totalItems} kegiatan &middot; 2 hari &middot; 01—02 Februari 2027
             </div>
           </div>
         </section>
@@ -248,7 +397,7 @@ export default function RundownPage() {
                               {runningNo}
                             </td>
                             <td className="whitespace-nowrap px-4 py-3 font-label text-[10px] leading-relaxed text-forest">
-                              {timeRange(item, items[index + 1])}
+                              {timeRange(item)}
                             </td>
                             <td className="px-4 py-3 font-body text-[13px] font-semibold leading-[21px] text-ink">
                               {item.agenda}

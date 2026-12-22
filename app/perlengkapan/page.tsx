@@ -3,47 +3,46 @@ import Link from "next/link";
 import { ArrowLeft, Backpack, Info } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { BarangBawaanChecklist } from "@/components/barang-bawaan-checklist";
+import { PerlengkapanChecklist } from "@/components/perlengkapan-checklist";
 import {
-  tipsBarangBawaan,
-  totalBarangBawaan,
-  totalBarangWajib,
-} from "@/lib/barang-bawaan";
+  tipsPerlengkapan,
+  totalPerlengkapan,
+  totalPerlengkapanWajib,
+} from "@/lib/perlengkapan";
 
 export const metadata: Metadata = {
-  title: "Barang Bawaan — LDKM FILKOM 2026",
+  title: "Perlengkapan — LDKM FILKOM 2026",
   description:
-    "Checklist barang bawaan LDKM FILKOM 2026: perlengkapan individu wajib dan optional, plus perlengkapan kelompok. Bisa diceklis dan tersimpan di perangkat.",
+    "Checklist perlengkapan LDKM FILKOM 2026: perlengkapan individu wajib dan optional, plus perlengkapan kelompok. Bisa diceklis dan tersimpan di perangkat.",
 };
 
-export default function BarangBawaanPage() {
+export default function PerlengkapanPage() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-bg">
-      <SiteNav activeLabel="Barang Bawaan" />
+      <SiteNav activeLabel="Perlengkapan" />
 
       <main className="flex-1">
         <section className="px-5 pb-10 pt-14 sm:px-10 lg:px-20">
           <div className="mx-auto flex w-full max-w-[960px] flex-col items-start gap-4">
             <span className="rounded-[2px] bg-chip px-[10px] py-[6px] font-label text-[9px] text-forest">
-              BARANG BAWAAN
+              PERLENGKAPAN
             </span>
             <h1 className="max-w-[720px] font-display text-[38px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
-              Bawa ini, jangan sampai ketinggalan.
+              Persiapkan sebelum berangkat.
             </h1>
             <p className="max-w-[640px] font-body text-[15px] leading-[26px] text-muted">
-              {totalBarangWajib} item wajib, sisanya optional. Ceklis tiap item
-              yang sudah disiapkan — progresnya tersimpan di perangkatmu.
+              {totalPerlengkapanWajib} item perlengkapan yang perlu dibawa selama kegiatan LDKM.
             </p>
             <div className="flex items-center gap-2 font-body text-[13px] font-semibold text-forest">
               <Backpack aria-hidden="true" className="h-[15px] w-[15px]" />
-              {totalBarangBawaan} item &middot; {totalBarangWajib} wajib
+              {totalPerlengkapan} item &middot; {totalPerlengkapanWajib} wajib
             </div>
           </div>
         </section>
 
         <section className="px-5 pb-6 pt-2 sm:px-10 lg:px-20">
           <div className="mx-auto w-full max-w-[960px]">
-            <BarangBawaanChecklist />
+            <PerlengkapanChecklist />
           </div>
         </section>
 
@@ -59,7 +58,7 @@ export default function BarangBawaanPage() {
                 </h2>
               </div>
               <ul className="mt-4 flex flex-col gap-[10px]">
-                {tipsBarangBawaan.map((tip) => (
+                {tipsPerlengkapan.map((tip) => (
                   <li
                     key={tip}
                     className="flex items-start gap-3 font-body text-[13px] leading-[21px] text-on-dark-muted"

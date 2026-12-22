@@ -98,30 +98,6 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
   },
   {
     no: "08",
-    name: "Protokol",
-    mentor: "Nasywa Nayla Azzahra",
-    photo: "/assets/mentor/nasywa.webp",
-    initials: "NA",
-    wa: "6285624312455",
-    color: "#22C55E",
-    colorName: "Hijau",
-    members:
-      "Ahmad Jabbar · M Haikal Faturohman · Shamil Ibnu Hamzah · M Wahab Husaeni · Nugraha Trimadya Putra Paniyo · Aulia Amanda Alamsyah · Sri Muliani",
-  },
-  {
-    no: "09",
-    name: "Ethernet",
-    mentor: "M Faiz Nasai",
-    photo: "/assets/mentor/faiz.webp",
-    initials: "FA",
-    wa: "6283133322368",
-    color: "#6B7280",
-    colorName: "Abu",
-    members:
-      "M Putra Arasyid · Fardhan Al Farisi · M Farel Nurfahrezy · M Mahdan Sopian · Rafi Rizkya Zikri · Syaima Zahidah",
-  },
-  {
-    no: "10",
     name: "Topology",
     mentor: "Lia Nur Awaliah Wardah",
     photo: "/assets/mentor/lia.webp",
@@ -131,6 +107,30 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
     colorName: "Hitam",
     members:
       "Rizki Ibrahim · Sayuti · Haikal · Nur Izza Haikal Sulaeman · Archard Adinata · Jahir Ali · Nadillah",
+  },
+  {
+    no: "09",
+    name: "Protokol",
+    mentor: "Nasywa Nayla Azzahra",
+    photo: "/assets/mentor/nasywa.webp",
+    initials: "NA",
+    wa: "6285624312455",
+    color: "#22C55E",
+    colorName: "Hijau",
+    members:
+      "Ahmad Jabbar · Shamil Ibnu Hamzah · M Wahab Husaeni · Nugraha Trimadya Putra Paniyo · Aulia Amanda Alamsyah · Sri Muliani",
+  },
+  {
+    no: "10",
+    name: "Ethernet",
+    mentor: "M Faiz Nasai",
+    photo: "/assets/mentor/faiz.webp",
+    initials: "FA",
+    wa: "6283133322368",
+    color: "#6B7280",
+    colorName: "Abu",
+    members:
+      "M Putra Arasyid · Fardhan Al Farisi · M Farel Nurfahrezy · M Mahdan Sopian · Rafi Rizkya Zikri · Syaima Zahidah",
   },
 ];
 

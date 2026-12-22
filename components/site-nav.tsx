@@ -8,7 +8,7 @@ const navItems = [
   { label: "Kelompok", href: "/kelompok" },
   { label: "Rundown", href: "/rundown" },
   { label: "Lomba", href: "/#lomba" },
-  { label: "Barang Bawaan", href: "/barang-bawaan" },
+  { label: "Perlengkapan", href: "/perlengkapan" },
   { label: "Peraturan", href: "/peraturan" },
 ];
 
