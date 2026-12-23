@@ -3,6 +3,10 @@ import Link from "next/link";
 import { ArrowLeft, ListOrdered } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { ComingSoon } from "@/components/coming-soon";
+
+// Tampilkan halaman coming soon dulu; ubah ke false untuk mengaktifkan konten lengkap.
+const COMING_SOON = true;
 
 export const metadata: Metadata = {
   title: "Rundown — LDKM FILKOM 2026",
@@ -305,6 +309,16 @@ function timeRange(item: RundownItem) {
 }
 
 export default function RundownPage() {
+  if (COMING_SOON) {
+    return (
+      <ComingSoon
+        activeLabel="Rundown"
+        title="Rundown Segera Hadir"
+        description="Susunan acara lengkap LDKM FILKOM 2026 sedang disiapkan oleh panitia. Nantikan informasi jadwalnya di sini."
+      />
+    );
+  }
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-bg">
       <SiteNav activeLabel="Rundown" />

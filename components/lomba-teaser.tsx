@@ -19,7 +19,7 @@ const lomba = [
   },
   {
     name: "Lomba Debat",
-    href: "#info",
+    href: "/lomba/debat",
     description:
       "Asah pola pikir kritis dan kemampuan berargumentasi melalui adu gagasan.",
     tags: ["PRO VS KONTRA", "CRITICAL THINKING"],
@@ -28,7 +28,7 @@ const lomba = [
   },
   {
     name: "Pentas Seni",
-    href: "#info",
+    href: "/lomba/pentas-seni",
     description:
       "Tunjukkan kreativitas dan kekompakan tim melalui penampilan seni yang menarik.",
     tags: ["FREE EXPRESSION", "CREATIVE PERFORMANCE"],

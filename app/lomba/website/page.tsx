@@ -787,14 +787,14 @@ export default function LombaWebsitePage() {
               LOMBA LAIN:
             </span>
             <Link
-              href="/#lomba"
+              href="/lomba/debat"
               className="flex items-center gap-2 rounded-[3px] px-[14px] py-[10px] font-body text-[13px] font-semibold text-on-dark outline outline-2 outline-line-dark [outline-offset:-1px] transition-colors hover:bg-card-dark"
             >
               Lomba Debat
               <ArrowUpRight aria-hidden="true" className="h-[13px] w-[13px]" />
             </Link>
             <Link
-              href="/#lomba"
+              href="/lomba/pentas-seni"
               className="flex items-center gap-2 rounded-[3px] px-[14px] py-[10px] font-body text-[13px] font-semibold text-on-dark outline outline-2 outline-line-dark [outline-offset:-1px] transition-colors hover:bg-card-dark"
             >
               Pentas Seni
