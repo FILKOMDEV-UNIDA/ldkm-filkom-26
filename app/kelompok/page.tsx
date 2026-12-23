@@ -7,7 +7,7 @@ import { kelompokList, totalPeserta } from "@/lib/kelompok";
 export const metadata: Metadata = {
   title: "Daftar Kelompok — LDKM FILKOM 2026",
   description:
-    "Semua kelompok LDKM FILKOM 2026 dalam satu tabel: nomor, mentor, ketua, dan anggota.",
+    "Semua kelompok LDKM FILKOM 2026 dalam satu tabel: nomor, mentor, dan anggota.",
 };
 
 export default async function KelompokPage({
@@ -30,7 +30,7 @@ export default async function KelompokPage({
                 KELOMPOK
               </span>
 
-              <h1 className="font-display text-[38px] font-semibold leading-[1.05] text-on-dark sm:text-[46px] lg:text-[58px]">
+              <h1 className="font-display text-[32px] font-semibold leading-[1.05] text-on-dark sm:text-[46px] lg:text-[58px]">
                 Daftar kelompok.
               </h1>
 

@@ -8,7 +8,7 @@ export function InfoSection() {
   return (
     <section
       id="info"
-      className="w-full scroll-mt-[38px] bg-bg px-5 py-16 sm:px-10 lg:px-20 lg:py-20"
+      className="w-full scroll-mt-16 bg-bg px-5 py-14 sm:px-10 sm:py-16 lg:px-20 lg:py-20"
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
@@ -16,7 +16,7 @@ export function InfoSection() {
             <span className="rounded-[2px] bg-chip px-[10px] py-[6px] font-label text-[9px] text-forest">
               LOKASI CAMP
             </span>
-            <h2 className="font-display text-[30px] font-semibold leading-[1.15] text-ink sm:text-[34px] lg:whitespace-nowrap lg:text-[38px]">
+            <h2 className="font-display text-[28px] font-semibold leading-[1.15] text-ink sm:text-[34px] lg:whitespace-nowrap lg:text-[38px]">
               Gayatri Mountain Adventure.
             </h2>
             <p className="flex max-w-[560px] items-start gap-2 font-body text-[15px] leading-[26px] text-muted">
@@ -34,7 +34,7 @@ export function InfoSection() {
             href={mapsLink}
             target="_blank"
             rel="noreferrer noopener"
-            className="flex w-fit shrink-0 items-center gap-2 rounded-[2px] bg-ink px-4 py-[13px] font-body text-[14px] font-bold text-lime transition-colors hover:bg-dark"
+            className="flex w-full items-center justify-center gap-2 rounded-[2px] bg-ink px-4 py-[13px] font-body text-[14px] font-bold text-lime transition-colors hover:bg-dark sm:w-fit sm:shrink-0"
           >
             Buka di Google Maps
             <ArrowUpRight aria-hidden="true" className="h-[15px] w-[15px]" />
@@ -45,7 +45,7 @@ export function InfoSection() {
           <iframe
             title="Peta lokasi Camping Gayatri Mountain Adventure"
             src={mapsEmbed}
-            className="h-[320px] w-full border-0 sm:h-[420px] lg:h-[500px]"
+            className="h-[260px] w-full border-0 sm:h-[420px] lg:h-[500px]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen

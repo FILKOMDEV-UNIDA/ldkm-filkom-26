@@ -21,14 +21,14 @@ const cards = [
 
 export function ThemeSection() {
   return (
-    <section className="w-full bg-bg px-5 pb-[88px] pt-14 sm:px-10 lg:px-20">
+    <section className="w-full bg-bg px-5 pb-16 pt-12 sm:px-10 sm:pb-[88px] sm:pt-14 lg:px-20">
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-9">
         <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:gap-14">
           <div className="flex flex-col items-start gap-[14px] lg:flex-1">
             <span className="rounded-[2px] bg-chip px-[10px] py-[6px] font-label text-[9px] text-forest">
               TENTANG LDKM
             </span>
-            <h2 className="max-w-[700px] font-display text-[38px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
+            <h2 className="max-w-[700px] font-display text-[32px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
               Latihan Dasar Kepemimpinan Mahasiswa 2026
             </h2>
           </div>
@@ -45,7 +45,7 @@ export function ThemeSection() {
           {cards.map(({ no, title, description, icon: Icon, iconBg }) => (
             <article
               key={no}
-              className="group flex flex-col gap-[14px] rounded-[4px] bg-surface p-[26px] pb-7 shadow-card outline outline-2 outline-line transition-[transform,box-shadow,outline-color] duration-200 [outline-offset:-1px] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#C9D8C0] hover:outline-forest/40"
+              className="group flex flex-col gap-[14px] rounded-[4px] bg-surface p-5 pb-6 shadow-card outline outline-2 outline-line transition-[transform,box-shadow,outline-color] duration-200 [outline-offset:-1px] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#C9D8C0] hover:outline-forest/40 sm:p-[26px] sm:pb-7"
             >
               <div className="flex w-full items-center justify-between">
                 <span className="font-label text-[11px] text-muted">{no}</span>

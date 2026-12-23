@@ -27,7 +27,7 @@ export default function PerlengkapanPage() {
             <span className="rounded-[2px] bg-chip px-[10px] py-[6px] font-label text-[9px] text-forest">
               PERLENGKAPAN
             </span>
-            <h1 className="max-w-[720px] font-display text-[38px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
+            <h1 className="max-w-[720px] font-display text-[32px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
               Persiapkan sebelum berangkat.
             </h1>
             <p className="max-w-[640px] font-body text-[15px] leading-[26px] text-muted">
@@ -48,7 +48,7 @@ export default function PerlengkapanPage() {
 
         <section className="px-5 py-6 sm:px-10 lg:px-20">
           <div className="mx-auto w-full max-w-[960px]">
-            <div className="rounded-[4px] bg-dark p-6">
+            <div className="rounded-[4px] bg-dark p-5 sm:p-6">
               <div className="flex items-center gap-3">
                 <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[3px] bg-card-dark">
                   <Info aria-hidden="true" className="h-[17px] w-[17px] text-lime" />
@@ -76,7 +76,7 @@ export default function PerlengkapanPage() {
           <div className="mx-auto w-full max-w-[960px]">
             <Link
               href="/"
-              className="flex w-fit items-center gap-2 rounded-[3px] bg-lime px-[22px] py-[14px] font-body text-[14px] font-bold text-ink shadow-pixel transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              className="flex w-full items-center justify-center gap-2 rounded-[3px] bg-lime px-[22px] py-[14px] font-body text-[14px] font-bold text-ink shadow-pixel transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-fit"
             >
               <ArrowLeft aria-hidden="true" className="h-[15px] w-[15px]" />
               Kembali ke Beranda

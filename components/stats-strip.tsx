@@ -15,11 +15,11 @@ function StatsSet({ hidden = false }: { hidden?: boolean }) {
     <div aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
       {repeatedStats.map((stat) => (
         <div key={stat.key} className="flex items-center">
-          <div className="flex items-center gap-[10px] px-7">
-            <span className="font-display text-[32px] font-semibold text-forest">
+          <div className="flex items-center gap-2 px-4 sm:gap-[10px] sm:px-7">
+            <span className="font-display text-[26px] font-semibold text-forest sm:text-[32px]">
               {stat.value}
             </span>
-            <span className="font-label text-[9px] text-muted">
+            <span className="font-label text-[8px] text-muted sm:text-[9px]">
               {stat.label}
             </span>
           </div>

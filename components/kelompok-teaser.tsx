@@ -51,12 +51,12 @@ export function KelompokTeaser() {
   return (
     <section
       id="kelompok"
-      className="w-full scroll-mt-[38px] bg-dark px-5 py-14 sm:px-10 lg:px-20 lg:py-20"
+      className="w-full scroll-mt-16 bg-dark px-5 py-12 sm:px-10 sm:py-14 lg:px-20 lg:py-20"
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-14">
-        <div className="flex flex-col items-center gap-14 lg:flex-row">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10 sm:gap-14">
+        <div className="flex flex-col items-center gap-10 lg:flex-row lg:gap-14">
           <div className="flex w-full flex-col items-start gap-4 lg:flex-1">
-            <h2 className="max-w-[640px] font-display text-[38px] font-semibold leading-[1.15] text-on-dark sm:text-[46px] sm:leading-[53px]">
+            <h2 className="max-w-[640px] font-display text-[32px] font-semibold leading-[1.15] text-on-dark sm:text-[46px] sm:leading-[53px]">
               <span className="block">Cari namamu,</span>
               <span className="block">temukan kelompokmu.</span>
             </h2>
@@ -71,7 +71,7 @@ export function KelompokTeaser() {
             </div>
           </div>
 
-          <div className="flex w-full shrink-0 flex-col gap-4 rounded-[4px] bg-dark-2 p-6 outline outline-2 outline-line-dark [outline-offset:-1px] lg:w-[480px]">
+          <div className="flex w-full shrink-0 flex-col gap-4 rounded-[4px] bg-dark-2 p-5 outline outline-2 outline-line-dark [outline-offset:-1px] sm:p-6 lg:w-[480px]">
             <label
               htmlFor="group-search"
               className="font-label text-[9px] text-on-dark-muted"

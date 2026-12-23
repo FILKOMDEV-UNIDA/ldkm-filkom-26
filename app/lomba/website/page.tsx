@@ -221,7 +221,7 @@ function Card({
           <span className="font-label text-[8px] text-muted">
             BAGIAN {no}
           </span>
-          <h2 className="font-display text-[22px] font-semibold leading-tight text-ink sm:text-[25px]">
+          <h2 className="font-display text-[20px] font-semibold leading-tight text-ink sm:text-[25px]">
             {title}
           </h2>
         </div>
@@ -273,7 +273,7 @@ function SubHeading({
 
 export default function LombaWebsitePage() {
   return (
-    <div className="flex min-h-screen w-full flex-col bg-bg">
+    <div className="flex min-h-screen w-full flex-col overflow-x-clip bg-bg">
       <SiteNav activeLabel="Lomba" />
 
       <main className="flex-1">
@@ -295,7 +295,7 @@ export default function LombaWebsitePage() {
               </span>
             </div>
 
-            <h1 className="max-w-[720px] font-display text-[40px] font-semibold leading-[1.05] text-on-dark sm:text-[50px] lg:text-[62px]">
+            <h1 className="max-w-[720px] font-display text-[34px] font-semibold leading-[1.08] text-on-dark sm:text-[50px] sm:leading-[1.05] lg:text-[62px]">
               Ketentuan Lomba Website &amp; Presentasi Website.
             </h1>
 
@@ -357,7 +357,7 @@ export default function LombaWebsitePage() {
             >
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="flex flex-col gap-3 rounded-[3px] bg-chip-soft p-5">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-[2px] bg-forest px-2 py-[5px] font-label text-[8px] text-lime">
                       PRA-LDKM
                     </span>
@@ -381,7 +381,7 @@ export default function LombaWebsitePage() {
                 </div>
 
                 <div className="flex flex-col gap-3 rounded-[3px] bg-chip-soft p-5">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-[2px] bg-forest px-2 py-[5px] font-label text-[8px] text-lime">
                       HARI-H
                     </span>
@@ -537,17 +537,17 @@ export default function LombaWebsitePage() {
                     Website wajib memiliki struktur dan section berikut:
                   </p>
 
-                  <div className="overflow-x-auto rounded-[3px] outline outline-1 outline-line">
-                    <table className="w-full min-w-[620px] border-collapse text-left">
+                  <div className="hidden overflow-x-auto rounded-[3px] outline outline-1 outline-line sm:block">
+                    <table className="w-full border-collapse text-left">
                       <thead className="bg-dark">
                         <tr>
-                          <th className="w-[64px] px-4 py-3 font-label text-[8px] text-lime">
+                          <th className="w-[52px] px-3 py-3 font-label text-[8px] text-lime sm:w-[64px] sm:px-4">
                             NO.
                           </th>
-                          <th className="w-[200px] px-4 py-3 font-label text-[8px] text-lime">
+                          <th className="w-[150px] px-3 py-3 font-label text-[8px] text-lime sm:w-[200px] sm:px-4">
                             SECTION
                           </th>
-                          <th className="px-4 py-3 font-label text-[8px] text-lime">
+                          <th className="px-3 py-3 font-label text-[8px] text-lime sm:px-4">
                             KETENTUAN
                           </th>
                         </tr>
@@ -560,13 +560,13 @@ export default function LombaWebsitePage() {
                               index % 2 === 1 ? "bg-[#FBFDF8]" : "bg-surface"
                             }`}
                           >
-                            <td className="px-4 py-3 font-label text-[9px] text-muted">
+                            <td className="px-3 py-3 font-label text-[9px] text-muted sm:px-4">
                               {row.no}
                             </td>
-                            <td className="px-4 py-3 font-body text-[13.5px] font-semibold text-ink">
+                            <td className="px-3 py-3 font-body text-[13.5px] font-semibold text-ink sm:px-4">
                               {row.section}
                             </td>
-                            <td className="px-4 py-3 font-body text-[13px] leading-[1.6] text-muted">
+                            <td className="px-3 py-3 font-body text-[13px] leading-[1.6] text-muted sm:px-4">
                               {row.ketentuan}
                             </td>
                           </tr>
@@ -574,6 +574,27 @@ export default function LombaWebsitePage() {
                       </tbody>
                     </table>
                   </div>
+
+                  <ul className="flex flex-col gap-2 sm:hidden">
+                    {strukturWebsite.map((row) => (
+                      <li
+                        key={row.no}
+                        className="flex flex-col gap-2 rounded-[3px] bg-chip-soft p-3.5"
+                      >
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[2px] bg-forest font-label text-[8px] text-lime">
+                            {row.no}
+                          </span>
+                          <span className="font-body text-[13.5px] font-semibold text-ink">
+                            {row.section}
+                          </span>
+                        </div>
+                        <p className="font-body text-[12.5px] leading-[1.6] text-muted">
+                          {row.ketentuan}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
 
                   <div className="flex items-start gap-3 rounded-[3px] bg-chip p-4">
                     <Info
@@ -666,17 +687,17 @@ export default function LombaWebsitePage() {
                 berikut:
               </p>
 
-              <div className="overflow-x-auto rounded-[3px] outline outline-1 outline-line">
-                <table className="w-full min-w-[620px] border-collapse text-left">
+              <div className="hidden overflow-x-auto rounded-[3px] outline outline-1 outline-line sm:block">
+                <table className="w-full border-collapse text-left">
                   <thead className="bg-dark">
                     <tr>
-                      <th className="w-[64px] px-4 py-3 font-label text-[8px] text-lime">
+                      <th className="w-[52px] px-3 py-3 font-label text-[8px] text-lime sm:w-[64px] sm:px-4">
                         NO.
                       </th>
-                      <th className="w-[220px] px-4 py-3 font-label text-[8px] text-lime">
+                      <th className="w-[170px] px-3 py-3 font-label text-[8px] text-lime sm:w-[220px] sm:px-4">
                         ASPEK PENILAIAN
                       </th>
-                      <th className="px-4 py-3 font-label text-[8px] text-lime">
+                      <th className="px-3 py-3 font-label text-[8px] text-lime sm:px-4">
                         INDIKATOR
                       </th>
                     </tr>
@@ -689,13 +710,13 @@ export default function LombaWebsitePage() {
                           index % 2 === 1 ? "bg-[#FBFDF8]" : "bg-surface"
                         }`}
                       >
-                        <td className="px-4 py-3 font-label text-[9px] text-muted">
+                        <td className="px-3 py-3 font-label text-[9px] text-muted sm:px-4">
                           {row.no}
                         </td>
-                        <td className="px-4 py-3 font-body text-[13.5px] font-semibold text-ink">
+                        <td className="px-3 py-3 font-body text-[13.5px] font-semibold text-ink sm:px-4">
                           {row.aspect}
                         </td>
-                        <td className="px-4 py-3 font-body text-[13px] leading-[1.6] text-muted">
+                        <td className="px-3 py-3 font-body text-[13px] leading-[1.6] text-muted sm:px-4">
                           {row.indicator}
                         </td>
                       </tr>
@@ -703,6 +724,27 @@ export default function LombaWebsitePage() {
                   </tbody>
                 </table>
               </div>
+
+              <ul className="flex flex-col gap-2 sm:hidden">
+                {aspekPenilaian.map((row) => (
+                  <li
+                    key={row.no}
+                    className="flex flex-col gap-2 rounded-[3px] bg-chip-soft p-3.5"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-[2px] bg-forest font-label text-[8px] text-lime">
+                        {row.no}
+                      </span>
+                      <span className="font-body text-[13.5px] font-semibold text-ink">
+                        {row.aspect}
+                      </span>
+                    </div>
+                    <p className="font-body text-[12.5px] leading-[1.6] text-muted">
+                      {row.indicator}
+                    </p>
+                  </li>
+                ))}
+              </ul>
 
               <div className="flex items-start gap-4 rounded-[4px] bg-dark p-5">
                 <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[3px] bg-card-dark">
@@ -728,7 +770,7 @@ export default function LombaWebsitePage() {
             <div className="flex pt-2">
               <Link
                 href="/"
-                className="flex w-fit items-center gap-2 rounded-[3px] bg-lime px-[22px] py-[14px] font-body text-[14px] font-bold text-ink shadow-pixel transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                className="flex w-full items-center justify-center gap-2 rounded-[3px] bg-lime px-[22px] py-[14px] font-body text-[14px] font-bold text-ink shadow-pixel transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-fit"
               >
                 <ArrowLeft aria-hidden="true" className="h-[15px] w-[15px]" />
                 Kembali ke Beranda
@@ -745,14 +787,14 @@ export default function LombaWebsitePage() {
               LOMBA LAIN:
             </span>
             <Link
-              href="/#lomba"
+              href="/lomba/debat"
               className="flex items-center gap-2 rounded-[3px] px-[14px] py-[10px] font-body text-[13px] font-semibold text-on-dark outline outline-2 outline-line-dark [outline-offset:-1px] transition-colors hover:bg-card-dark"
             >
               Lomba Debat
               <ArrowUpRight aria-hidden="true" className="h-[13px] w-[13px]" />
             </Link>
             <Link
-              href="/#lomba"
+              href="/lomba/pentas-seni"
               className="flex items-center gap-2 rounded-[3px] px-[14px] py-[10px] font-body text-[13px] font-semibold text-on-dark outline outline-2 outline-line-dark [outline-offset:-1px] transition-colors hover:bg-card-dark"
             >
               Pentas Seni

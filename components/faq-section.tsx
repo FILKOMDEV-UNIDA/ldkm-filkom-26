@@ -39,14 +39,14 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="w-full scroll-mt-[38px] bg-dark px-5 py-16 sm:px-10 lg:px-20 lg:py-20"
+      className="w-full scroll-mt-16 bg-dark px-5 py-14 sm:px-10 sm:py-16 lg:px-20 lg:py-20"
     >
       <div className="mx-auto grid w-full max-w-[1280px] gap-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start lg:gap-14">
         <div className="flex flex-col items-start gap-[14px]">
           <span className="rounded-[2px] bg-card-dark px-[10px] py-[6px] font-label text-[9px] text-lime">
             FAQ
           </span>
-          <h2 className="max-w-[420px] font-display text-[38px] font-semibold leading-[1.15] text-on-dark sm:text-[46px] sm:leading-[53px]">
+          <h2 className="max-w-[420px] font-display text-[32px] font-semibold leading-[1.15] text-on-dark sm:text-[46px] sm:leading-[53px]">
             Masih ada yang ingin kamu tanyakan?
           </h2>
           <p className="max-w-[420px] font-body text-[15px] leading-[26px] text-on-dark-muted">
@@ -68,8 +68,8 @@ export function FaqSection() {
               key={question}
               className="group rounded-[4px] bg-dark-2 outline outline-2 outline-line-dark-2 transition-[transform,background-color,outline-color] duration-200 [outline-offset:-1px] hover:-translate-y-0.5 hover:bg-card-dark hover:outline-lime"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-[18px] [&::-webkit-details-marker]:hidden">
-                <span className="font-body text-[15px] font-semibold leading-6 text-on-dark transition-colors duration-200 group-hover:text-lime">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden sm:gap-4 sm:p-[18px]">
+                <span className="font-body text-[14px] font-semibold leading-6 text-on-dark transition-colors duration-200 group-hover:text-lime sm:text-[15px]">
                   {question}
                 </span>
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] bg-card-dark transition-colors duration-200 group-hover:bg-lime">
@@ -79,7 +79,7 @@ export function FaqSection() {
                   />
                 </span>
               </summary>
-              <p className="px-[18px] pb-[18px] font-body text-[13px] leading-[21px] text-on-dark-muted">
+              <p className="px-4 pb-4 font-body text-[13px] leading-[21px] text-on-dark-muted sm:px-[18px] sm:pb-[18px]">
                 {answer}
               </p>
             </details>

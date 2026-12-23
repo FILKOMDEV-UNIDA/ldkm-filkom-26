@@ -62,7 +62,7 @@ export function PerlengkapanChecklist() {
 
   return (
     <div className="flex flex-col gap-[18px]">
-      <div className="rounded-[4px] bg-dark p-6">
+      <div className="rounded-[4px] bg-dark p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <p className="font-label text-[9px] text-lime">
@@ -118,7 +118,7 @@ export function PerlengkapanChecklist() {
         return (
           <div
             key={group.id}
-            className="rounded-[4px] bg-surface p-6 shadow-card outline outline-2 outline-line [outline-offset:-1px]"
+            className="rounded-[4px] bg-surface p-5 shadow-card outline outline-2 outline-line [outline-offset:-1px] sm:p-6"
           >
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-label text-[9px] text-forest">

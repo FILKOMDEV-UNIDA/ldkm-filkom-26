@@ -19,7 +19,7 @@ const lomba = [
   },
   {
     name: "Lomba Debat",
-    href: "#info",
+    href: "/lomba/debat",
     description:
       "Asah pola pikir kritis dan kemampuan berargumentasi melalui adu gagasan.",
     tags: ["PRO VS KONTRA", "CRITICAL THINKING"],
@@ -28,7 +28,7 @@ const lomba = [
   },
   {
     name: "Pentas Seni",
-    href: "#info",
+    href: "/lomba/pentas-seni",
     description:
       "Tunjukkan kreativitas dan kekompakan tim melalui penampilan seni yang menarik.",
     tags: ["FREE EXPRESSION", "CREATIVE PERFORMANCE"],
@@ -41,7 +41,7 @@ export function LombaTeaser() {
   return (
     <section
       id="lomba"
-      className="w-full scroll-mt-[38px] bg-bg px-5 py-14 sm:px-10 lg:px-20 lg:py-[72px]"
+      className="w-full scroll-mt-16 bg-bg px-5 py-12 sm:px-10 sm:py-14 lg:px-20 lg:py-[72px]"
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-9">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
@@ -49,7 +49,7 @@ export function LombaTeaser() {
             <span className="rounded-[2px] bg-chip px-[10px] py-[6px] font-label text-[9px] text-forest">
               TIGA ARENA
             </span>
-            <h2 className="font-display text-[30px] font-semibold leading-[1.15] text-ink sm:text-[34px] lg:whitespace-nowrap lg:text-[38px]">
+            <h2 className="font-display text-[28px] font-semibold leading-[1.15] text-ink sm:text-[34px] lg:whitespace-nowrap lg:text-[38px]">
              Tiga kegiatan, satu pengalaman.
             </h2>
           </div>
