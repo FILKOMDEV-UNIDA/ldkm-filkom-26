@@ -42,7 +42,7 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
     mentor: "Aji Cahya Mustaqim",
     photo: "/assets/mentor/aji.webp",
     initials: "AJ",
-    wa: "6289855000705",
+    wa: "628985500705",
     color: "#1D4ED8",
     colorName: "Biru Tua",
     members:

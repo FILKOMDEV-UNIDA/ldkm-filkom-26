@@ -19,7 +19,7 @@ import {
 } from "@/lib/kelompok";
 
 const rowGrid =
-  "grid grid-cols-[32px_minmax(0,1fr)_26px] items-center gap-x-[10px] sm:grid-cols-[44px_120px_minmax(0,1fr)_26px] sm:gap-x-[14px] lg:grid-cols-[44px_150px_260px_180px_minmax(0,1fr)_26px]";
+  "grid grid-cols-[32px_minmax(0,1fr)_26px] items-center gap-x-[10px] sm:grid-cols-[44px_120px_minmax(0,1fr)_26px] sm:gap-x-[14px] lg:grid-cols-[44px_150px_260px_minmax(0,1fr)_26px]";
 
 type FilterSelectProps = {
   icon: typeof UserRoundCheck;
@@ -95,7 +95,7 @@ function KelompokDialog({
 
   const waHref = group.wa
     ? `https://wa.me/${group.wa}?text=${encodeURIComponent(
-        `Halo Kak ${group.mentor}, saya peserta LDKM FILKOM 2026 dari kelompok ${group.name}. Saya mau tanya soal kelompok kami.`,
+        `Halo Kak ${group.mentor}, saya peserta LDKM FILKOM 2026 dari kelompok ${group.name}. Ada yang ingin saya tanyakan.`,
       )}`
     : null;
 
@@ -252,11 +252,6 @@ function KelompokDialog({
                 <span className="flex-1 font-body text-[13px] text-ink">
                   {member}
                 </span>
-                {index === 0 ? (
-                  <span className="rounded-[2px] bg-chip px-2 py-[4px] font-label text-[7px] text-forest">
-                    KETUA
-                  </span>
-                ) : null}
               </li>
             ))}
           </ul>
@@ -337,9 +332,6 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
             MENTOR
           </span>
           <span className="hidden font-label text-[8px] text-[#7E9A83] lg:block">
-            KETUA
-          </span>
-          <span className="hidden font-label text-[8px] text-[#7E9A83] lg:block">
             ANGGOTA KELOMPOK
           </span>
           <span aria-hidden="true" className="h-[14px]" />
@@ -398,10 +390,6 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
 
               <span className="hidden min-w-0 truncate font-body text-[13px] font-semibold text-ink sm:block">
                 {group.mentor}
-              </span>
-
-              <span className="hidden truncate font-body text-[13px] text-ink lg:block">
-                {group.members[0]}
               </span>
 
               <span className="hidden font-body text-[12px] leading-[1.6] text-muted lg:block">
