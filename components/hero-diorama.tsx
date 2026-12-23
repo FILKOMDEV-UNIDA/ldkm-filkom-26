@@ -258,7 +258,7 @@ export function HeroDiorama() {
             fill="#c9f26a"
             style={{ fontFamily: "var(--font-silkscreen), monospace" }}
           >
-            CAMPING GAYATRI MOUNTAIN ADVENTURE
+            LOKASI: COMING SOON
           </text>
         </g>
 
