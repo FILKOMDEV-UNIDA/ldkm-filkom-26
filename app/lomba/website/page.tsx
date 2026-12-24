@@ -37,7 +37,7 @@ const meta = [
 
 const tujuan = [
   "Melatih kreativitas, kemampuan berpikir kritis, dan keterampilan dasar pengembangan website peserta LDKM.",
-  "Mendorong kerja sama dan pembagian tugas antaranggota kelompok dalam menyelesaikan proyek.",
+  "Mendorong kerja sama dan pembagian tugas antara anggota kelompok dalam menyelesaikan proyek.",
   "Mengenalkan proses pengembangan website menggunakan teknologi dan tools yang relevan.",
   "Menjadi wadah bagi setiap kelompok untuk menunjukkan hasil karya melalui presentasi website pada kegiatan LDKM.",
 ];

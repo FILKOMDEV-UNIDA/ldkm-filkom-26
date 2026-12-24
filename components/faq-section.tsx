@@ -1,12 +1,16 @@
 import { ChevronDown } from "lucide-react";
 import { PANITIA_WHATSAPP_URL } from "@/lib/panitia";
 
+// Tampilkan info tanggal dan lokasi coming soon dulu; ubah ke false untuk mengaktifkan konten lengkap.
+const COMING_SOON = true;
+
 const faqs = 
 [
   {
     question: "Kapan dan di mana LDKM FILKOM 2026 dilaksanakan?",
-    answer:
-      "01—02 Februari 2026 di Camping Gayatri Mountain Adventure, Citeko, Cisarua, Kabupaten Bogor. Titik kumpul pukul 06.00 WIB di depan gedung FILKOM.",
+    answer: COMING_SOON
+      ? "COMING SOON — Informasi tanggal, lokasi, dan titik kumpul akan segera diumumkan oleh panitia. Pantau terus website dan media sosial LDKM FILKOM 2026, ya!"
+      : "01—02 Februari 2026 di Camping Gayatri Mountain Adventure, Citeko, Cisarua, Kabupaten Bogor. Titik kumpul pukul 06.00 WIB di depan gedung FILKOM.",
   },
   {
     question: "Apakah peserta wajib mengikuti seluruh rangkaian kegiatan?",
