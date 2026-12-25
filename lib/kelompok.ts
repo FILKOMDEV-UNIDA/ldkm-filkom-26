@@ -3,6 +3,7 @@ export type Kelompok = {
   name: string;
   slug: string;
   mentor: string;
+  ketua: string;
   photo?: string;
   initials: string;
   wa: string;
@@ -15,6 +16,7 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
   {
     no: "01",
     name: "Nexus",
+    ketua: "M Azrun Maulidi",
     mentor: "M. Ikhsan Ramadhani",
     photo: "/assets/mentor/ikhsan.webp",
     initials: "IK",
@@ -27,6 +29,7 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
   {
     no: "02",
     name: "Packet",
+    ketua: "Hoerudin",
     mentor: "M. Ken Farrel Wahab",
     photo: "/assets/mentor/ken.webp",
     initials: "KE",
@@ -39,6 +42,7 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
   {
     no: "03",
     name: "Router",
+    ketua: "M Zaki Fauzi",
     mentor: "Aji Cahya Mustaqim",
     photo: "/assets/mentor/aji.webp",
     initials: "AJ",
@@ -51,6 +55,7 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
   {
     no: "04",
     name: "Socket",
+    ketua: "Rassel M Indra",
     mentor: "Nurjihan Djakwan",
     photo: "/assets/mentor/nurjihan.webp",
     initials: "JI",
@@ -63,6 +68,7 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
   {
     no: "05",
     name: "Proxy",
+    ketua: "M Disen",
     mentor: "Elsa Aulia",
     photo: "/assets/mentor/elsa.webp",
     initials: "EL",
@@ -75,6 +81,7 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
   {
     no: "06",
     name: "Firewall",
+    ketua: "Yoga Putra Pratama",
     mentor: "Alfida Khaira Annasa",
     photo: "/assets/mentor/alfida.webp",
     initials: "AK",
@@ -87,6 +94,7 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
   {
     no: "07",
     name: "Gateway",
+    ketua: "M Ridho Sunami",
     mentor: "Alzahra Cahya Suarga Dwi Pramana",
     photo: "/assets/mentor/alzahra.webp",
     initials: "AL",
@@ -99,6 +107,7 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
   {
     no: "08",
     name: "Topology",
+    ketua: "Jahir Ali",
     mentor: "Lia Nur Awaliah Wardah",
     photo: "/assets/mentor/lia.webp",
     initials: "LI",
@@ -111,6 +120,7 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
   {
     no: "09",
     name: "Protokol",
+    ketua: "Ahmad Jabbar",
     mentor: "Nasywa Nayla Azzahra",
     photo: "/assets/mentor/nasywa.webp",
     initials: "NA",
@@ -123,6 +133,7 @@ const data: (Omit<Kelompok, "slug" | "members"> & { members: string })[] = [
   {
     no: "10",
     name: "Ethernet",
+    ketua: "M Farel Nurfahrezy",
     mentor: "M Faiz Nasai",
     photo: "/assets/mentor/faiz.webp",
     initials: "FA",
