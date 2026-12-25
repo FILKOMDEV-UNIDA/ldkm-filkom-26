@@ -47,7 +47,7 @@ export function SiteFooter() {
             <p className="w-full text-left font-body text-[13px] leading-[23px] text-on-dark-muted sm:text-justify">
               Latihan dasar kepemimpinan Fakultas Ilmu Komputer,
               <br />
-              01—02 Februari 2027 di Camping Gayatri Mountain Adventure.
+              01—02 Februari 2027
             </p>
           </div>
 

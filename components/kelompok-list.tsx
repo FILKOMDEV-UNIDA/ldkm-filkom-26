@@ -19,7 +19,7 @@ import {
 } from "@/lib/kelompok";
 
 const rowGrid =
-  "grid grid-cols-[32px_minmax(0,1fr)_26px] items-center gap-x-[10px] sm:grid-cols-[44px_120px_minmax(0,1fr)_26px] sm:gap-x-[14px] lg:grid-cols-[44px_150px_260px_minmax(0,1fr)_26px]";
+  "grid grid-cols-[32px_minmax(0,1fr)_26px] items-center gap-x-[10px] sm:grid-cols-[44px_110px_minmax(0,1fr)_minmax(0,1fr)_26px] sm:gap-x-[12px] lg:grid-cols-[44px_140px_180px_180px_minmax(0,1fr)_26px] lg:gap-x-[14px]";
 
 type FilterSelectProps = {
   icon: typeof UserRoundCheck;
@@ -99,6 +99,10 @@ function KelompokDialog({
       )}`
     : null;
 
+  const orderedMembers = group.members.includes(group.ketua)
+    ? [group.ketua, ...group.members.filter((member) => member !== group.ketua)]
+    : group.members;
+
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#0B120D]/70 p-3 sm:p-4"
@@ -112,6 +116,17 @@ function KelompokDialog({
         className="my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-[520px] flex-col overflow-hidden rounded-[4px] bg-surface shadow-pixel outline outline-2 outline-ink [outline-offset:-1px] sm:max-h-[calc(100vh-2rem)]"
       >
         <div className="flex flex-col gap-4 bg-dark p-4 sm:p-5">
+          <div className="flex items-center gap-3 rounded-[3px] bg-card-dark px-3 py-[10px] outline outline-2 outline-line-dark [outline-offset:-1px]">
+            <span className="flex min-w-0 flex-col gap-[2px]">
+              <span className="font-label text-[8px] text-on-dark-muted">
+                KETUA KELOMPOK
+              </span>
+              <span className="truncate font-body text-[13px] font-bold text-on-dark">
+                {group.ketua}
+              </span>
+            </span>
+          </div>
+
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="flex items-center gap-2 font-label text-[9px] text-lime">
@@ -241,7 +256,7 @@ function KelompokDialog({
           </div>
 
           <ul className="flex flex-col">
-            {group.members.map((member, index) => (
+            {orderedMembers.map((member, index) => (
               <li
                 key={member}
                 className="flex items-center gap-3 border-b border-[#EDF1E7] py-[10px] last:border-b-0"
@@ -249,8 +264,13 @@ function KelompokDialog({
                 <span className="font-label text-[8px] text-muted">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="flex-1 font-body text-[13px] text-ink">
-                  {member}
+                <span className="flex min-w-0 flex-1 items-center gap-2 font-body text-[13px] text-ink">
+                  <span className="truncate">{member}</span>
+                  {member === group.ketua ? (
+                    <span className="shrink-0 rounded-[2px] bg-ink px-[6px] py-[3px] font-label text-[7px] text-surface">
+                      KETUA
+                    </span>
+                  ) : null}
                 </span>
               </li>
             ))}
@@ -282,7 +302,7 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
       if (mentor !== "all" && group.mentor !== mentor) return false;
       if (!keyword) return true;
 
-      return [group.name, group.no, group.mentor, ...group.members]
+      return [group.name, group.no, group.mentor, group.ketua, ...group.members]
         .join(" ")
         .toLowerCase()
         .includes(keyword);
@@ -330,6 +350,9 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
           <span className="font-label text-[8px] text-[#7E9A83]">KELOMPOK</span>
           <span className="hidden font-label text-[8px] text-[#7E9A83] sm:block">
             MENTOR
+          </span>
+          <span className="hidden font-label text-[8px] text-[#7E9A83] sm:block">
+            KETUA KELOMPOK
           </span>
           <span className="hidden font-label text-[8px] text-[#7E9A83] lg:block">
             ANGGOTA KELOMPOK
@@ -383,6 +406,9 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
                 <span className="font-label text-[7px] text-muted">
                   {group.members.length} ANGGOTA
                 </span>
+                <span className="truncate font-body text-[11px] font-semibold text-ink sm:hidden">
+                  {group.ketua}
+                </span>
                 <span className="truncate font-body text-[11px] font-semibold text-muted sm:hidden">
                   {group.mentor}
                 </span>
@@ -390,6 +416,10 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
 
               <span className="hidden min-w-0 truncate font-body text-[13px] font-semibold text-ink sm:block">
                 {group.mentor}
+              </span>
+
+              <span className="hidden min-w-0 truncate font-body text-[13px] font-semibold text-ink sm:block">
+                {group.ketua}
               </span>
 
               <span className="hidden font-body text-[12px] leading-[1.6] text-muted lg:block">
