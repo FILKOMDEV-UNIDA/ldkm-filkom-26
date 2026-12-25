@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
 
 const GITHUB_ORG_URL = "https://github.com/FILKOMDEV-UNIDA";
 const GITHUB_EXAMPLE_URL = "https://github.com/FILKOMDEV-UNIDA/nexus-26.git";
+const WINNER_URL = "https://nalar.netlify.app/";
 
 const meta = [
   { key: "DURASI", value: "± 30 HARI" },
@@ -765,6 +767,57 @@ export default function LombaWebsitePage() {
                   </p>
                 </div>
               </div>
+            </Card>
+
+            <Card
+              no="09"
+              icon={Trophy}
+              iconBg="bg-sun"
+              title="Pemenang Lomba Website LDKM 2025"
+            >
+              <p className="font-body text-[14px] leading-[1.7] text-ink">
+                Jadikan referensi tampilan, struktur, dan kualitas pengerjaan
+                untuk persiapan website kelompokmu.
+              </p>
+
+              <a
+                href={WINNER_URL}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="Kunjungi website NALAR, pemenang Lomba Website LDKM 2025 (terbuka di tab baru)"
+                className="group flex flex-col gap-3 rounded-[3px] bg-chip-soft p-3 outline outline-1 outline-line transition-colors hover:outline-forest/50 focus-visible:outline-2 focus-visible:outline-forest"
+              >
+                <div className="overflow-hidden rounded-[2px] bg-surface outline outline-1 outline-line">
+                  <Image
+                    src="/assets/nalar.png"
+                    alt="Tampilan website NALAR, pemenang Lomba Website"
+                    width={1520}
+                    height={830}
+                    className="h-auto w-full"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex min-w-0 flex-col gap-[3px]">
+                    <span className="w-fit rounded-[2px] bg-lime px-2 py-[5px] font-label text-[8px] text-ink">
+                      LDKM 2025
+                    </span>
+                    <span className="font-body text-[14px] font-bold text-ink">
+                      NALAR
+                    </span>
+                    <span className="truncate font-body text-[12.5px] text-muted">
+                      {WINNER_URL}
+                    </span>
+                  </div>
+                  <span className="flex items-center gap-2 rounded-[3px] bg-dark px-4 py-[11px] font-body text-[13px] font-bold text-lime">
+                    Kunjungi Website
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-[14px] w-[14px] transition-transform group-hover:-translate-y-0.5"
+                    />
+                  </span>
+                </div>
+              </a>
             </Card>
 
             <div className="flex pt-2">
