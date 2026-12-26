@@ -12,8 +12,12 @@ import {
   Users,
 } from "lucide-react";
 
-const groupsRowOne = ["Nexus", "Packet", "Router", "Socket", "Proxy"];
-const groupsRowTwo = [
+const groups = [
+  "Nexus",
+  "Packet",
+  "Router",
+  "Socket",
+  "Proxy",
   "Firewall",
   "Gateway",
   "Topology",
@@ -94,20 +98,7 @@ export function KelompokTeaser() {
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {groupsRowOne.map((group) => (
-                <button
-                  key={group}
-                  type="button"
-                  onClick={() => setQuery(group)}
-                  className="rounded-[2px] bg-card-dark-2 px-[10px] py-[7px] font-label text-[9px] text-on-dark transition-colors hover:bg-card-dark hover:text-white"
-                >
-                  {group}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {groupsRowTwo.map((group) => (
+              {groups.map((group) => (
                 <button
                   key={group}
                   type="button"

@@ -73,11 +73,7 @@ export default function PeraturanPage() {
 
   if (COMING_SOON) {
     return (
-      <ComingSoon
-        activeLabel="Peraturan"
-        title="Tata Tertib Segera Hadir"
-        description="Tata tertib lengkap LDKM FILKOM 2026 sedang disiapkan oleh panitia. Nantikan informasi peraturannya di sini."
-      />
+      <ComingSoon activeLabel="Peraturan" />
     );
   }
 
@@ -94,7 +90,7 @@ export default function PeraturanPage() {
             <h1 className="max-w-[720px] font-display text-[32px] font-semibold leading-[1.15] text-ink sm:text-[46px] sm:leading-[53px]">
               Peraturan selama LDKM.
             </h1>
-            <p className="font-body text-[15px] leading-[26px] text-muted lg:whitespace-nowrap">
+            <p className="font-body text-[15px] leading-[26px] text-muted">
               Seluruh peserta wajib mematuhi peraturan berikut demi menjaga keamanan dan kelancaran kegiatan LDKM FILKOM 2026.
             </p>
             <div className="flex items-center gap-2 font-body text-[13px] font-semibold text-forest">

@@ -9,10 +9,6 @@ export const metadata: Metadata = {
 
 export default function LombaDebatPage() {
   return (
-    <ComingSoon
-      activeLabel="Lomba"
-      title="Lomba Debat Segera Hadir"
-      description="Ketentuan lengkap Lomba Debat LDKM FILKOM 2026 sedang disiapkan oleh panitia. Nantikan informasi mosi, alur, dan penilaiannya di sini."
-    />
+    <ComingSoon activeLabel="Lomba" />
   );
 }

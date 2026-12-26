@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
+  Check,
   ChevronDown,
   Maximize2,
   MessageCircle,
@@ -19,7 +20,7 @@ import {
 } from "@/lib/kelompok";
 
 const rowGrid =
-  "grid grid-cols-[32px_minmax(0,1fr)_26px] items-center gap-x-[10px] sm:grid-cols-[44px_110px_minmax(0,1fr)_minmax(0,1fr)_26px] sm:gap-x-[12px] lg:grid-cols-[44px_140px_180px_180px_minmax(0,1fr)_26px] lg:gap-x-[14px]";
+  "grid grid-cols-[32px_minmax(0,1fr)_26px] items-center gap-x-[10px] sm:grid-cols-[44px_140px_minmax(0,1fr)_minmax(0,1fr)_26px] sm:gap-x-[10px] lg:grid-cols-[44px_140px_180px_180px_minmax(0,1fr)_26px] lg:gap-x-[14px]";
 
 type FilterSelectProps = {
   icon: typeof UserRoundCheck;
@@ -38,25 +39,91 @@ function FilterSelect({
   options,
   onChange,
 }: FilterSelectProps) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      triggerRef.current?.focus();
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
   return (
-    <div className="relative flex w-full shrink-0 items-center gap-2 rounded-[3px] bg-surface px-[14px] py-[11px] outline outline-2 outline-line [outline-offset:-1px] transition-colors focus-within:outline-forest sm:w-fit">
-      <Icon aria-hidden="true" className="h-[14px] w-[14px] shrink-0 text-forest" />
-      <span className="whitespace-nowrap font-body text-[13px] font-semibold text-ink">
-        {label}
-      </span>
-      <ChevronDown aria-hidden="true" className="h-[13px] w-[13px] shrink-0 text-muted" />
-      <select
+    <div ref={containerRef} className="relative w-full shrink-0 sm:w-fit">
+      <button
+        ref={triggerRef}
+        type="button"
         aria-label={ariaLabel}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((previous) => !previous)}
+        className="flex w-full items-center gap-2.5 rounded-[3px] bg-surface px-4 py-[12px] outline outline-2 outline-line transition-colors [outline-offset:-1px] hover:outline-forest focus-visible:outline-forest sm:w-fit"
       >
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+        <Icon aria-hidden="true" className="h-[15px] w-[15px] shrink-0 text-forest" />
+        <span className="whitespace-nowrap font-body text-[13px] font-semibold text-ink">
+          {label}
+        </span>
+        <ChevronDown
+          aria-hidden="true"
+          className={`h-[14px] w-[14px] shrink-0 text-muted transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      {open ? (
+        <div
+          role="listbox"
+          aria-label={ariaLabel}
+          className="absolute right-0 top-[calc(100%+8px)] z-30 flex max-h-[300px] w-full min-w-[220px] flex-col gap-1 overflow-y-auto rounded-[3px] bg-surface p-2 shadow-card outline outline-2 outline-line [outline-offset:-1px] sm:w-max sm:min-w-full"
+        >
+          {options.map((option) => {
+            const selected = option.value === value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                role="option"
+                aria-selected={selected}
+                onClick={() => {
+                  onChange(option.value);
+                  setOpen(false);
+                  triggerRef.current?.focus();
+                }}
+                className={`flex w-full items-center justify-between gap-4 whitespace-nowrap rounded-[2px] px-3.5 py-[11px] text-left font-body text-[13px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest ${
+                  selected
+                    ? "bg-chip font-semibold text-forest"
+                    : "text-ink hover:bg-chip-soft"
+                }`}
+              >
+                <span>{option.label}</span>
+                {selected ? (
+                  <Check
+                    aria-hidden="true"
+                    className="h-[14px] w-[14px] shrink-0 text-forest"
+                  />
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -116,17 +183,6 @@ function KelompokDialog({
         className="my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-[520px] flex-col overflow-hidden rounded-[4px] bg-surface shadow-pixel outline outline-2 outline-ink [outline-offset:-1px] sm:max-h-[calc(100vh-2rem)]"
       >
         <div className="flex flex-col gap-4 bg-dark p-4 sm:p-5">
-          <div className="flex items-center gap-3 rounded-[3px] bg-card-dark px-3 py-[10px] outline outline-2 outline-line-dark [outline-offset:-1px]">
-            <span className="flex min-w-0 flex-col gap-[2px]">
-              <span className="font-label text-[8px] text-on-dark-muted">
-                KETUA KELOMPOK
-              </span>
-              <span className="truncate font-body text-[13px] font-bold text-on-dark">
-                {group.ketua}
-              </span>
-            </span>
-          </div>
-
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="flex items-center gap-2 font-label text-[9px] text-lime">
@@ -259,19 +315,19 @@ function KelompokDialog({
             {orderedMembers.map((member, index) => (
               <li
                 key={member}
-                className="flex items-center gap-3 border-b border-[#EDF1E7] py-[10px] last:border-b-0"
+                className="flex items-center justify-between gap-3 border-b border-[#EDF1E7] py-[10px] last:border-b-0"
               >
-                <span className="font-label text-[8px] text-muted">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="flex min-w-0 flex-1 items-center gap-2 font-body text-[13px] text-ink">
+                <span className="flex min-w-0 items-center gap-2 font-body text-[13px] text-ink">
+                  <span className="font-label text-[8px] text-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <span className="truncate">{member}</span>
-                  {member === group.ketua ? (
-                    <span className="shrink-0 rounded-[2px] bg-ink px-[6px] py-[3px] font-label text-[7px] text-surface">
-                      KETUA
-                    </span>
-                  ) : null}
                 </span>
+                {member === group.ketua ? (
+                  <span className="shrink-0 rounded-[2px] bg-chip px-[6px] py-[3px] font-label text-[7px] text-forest">
+                    KETUA
+                  </span>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -315,7 +371,7 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-[10px] sm:flex-row sm:items-center">
-        <div className="flex w-full items-center gap-[10px] rounded-[3px] bg-surface px-[14px] py-[11px] outline outline-2 outline-line [outline-offset:-1px] transition-colors focus-within:outline-forest">
+        <div className="flex w-full items-center gap-[10px] rounded-[3px] bg-surface px-[14px] py-[12px] outline outline-2 outline-line [outline-offset:-1px] transition-colors focus-within:outline-forest">
           <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-muted" />
           <label htmlFor="group-search" className="sr-only">
             Cari nama anggota, kelompok, atau mentor
@@ -399,7 +455,7 @@ export function KelompokList({ initialQuery = "" }: { initialQuery?: string }) {
                     className="h-3 w-3 shrink-0 rounded-[2px] outline outline-1 outline-black/15 [outline-offset:-1px]"
                     style={{ backgroundColor: group.color }}
                   />
-                  <span className="truncate font-display text-[18px] font-semibold leading-none text-ink sm:text-[21px]">
+                  <span className="truncate font-display text-[18px] font-semibold leading-none text-ink sm:text-[19px] lg:text-[21px]">
                     {group.name}
                   </span>
                 </span>

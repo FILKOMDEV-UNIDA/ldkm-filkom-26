@@ -73,13 +73,11 @@ export function SiteNav({ activeLabel = "Beranda" }: { activeLabel?: string }) {
             href={PANITIA_WHATSAPP_URL}
             target="_blank"
             rel="noreferrer noopener"
-            className="flex shrink-0 items-center gap-[6px] whitespace-nowrap rounded-[3px] bg-lime px-2.5 py-2 font-body text-[11px] font-bold text-ink shadow-pixel-sm transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:px-4 sm:py-[9px] sm:text-[13px]"
+            aria-label="Hubungi Panitia"
+            className="flex h-10 w-10 shrink-0 items-center justify-center gap-[6px] rounded-[3px] bg-lime font-body text-[11px] font-bold text-ink shadow-pixel-sm transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:h-auto sm:w-auto sm:px-4 sm:py-[9px] sm:text-[13px]"
           >
-            <MessageCircle
-              aria-hidden="true"
-              className="h-[14px] w-[14px] sm:h-4 sm:w-4"
-            />
-            Hubungi Panitia
+            <MessageCircle aria-hidden="true" className="h-4 w-4" />
+            <span className="hidden sm:inline">Hubungi Panitia</span>
           </a>
 
           <button
