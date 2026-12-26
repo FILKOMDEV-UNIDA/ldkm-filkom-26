@@ -31,8 +31,8 @@ export const perlengkapanGroups: PerlengkapanGroup[] = [
       { id: "tempat-minum", label: "Tempat minum" },
       { id: "alat-tulis-catatan", label: "Alat tulis dan buku catatan" },
       { id: "senter", label: "Senter" },
-      { id: "camilan-snack", label: "Camilan/snack (opsional)" },
-      { id: "plastik-baju-kotor", label: "Plastik untuk baju kotor (opsional)" },
+      { id: "plastik-baju-kotor", label: "Plastik untuk baju kotor" },
+      { id: "camilan-snack", label: "Camilan/snack" },
     ],
   },
   {

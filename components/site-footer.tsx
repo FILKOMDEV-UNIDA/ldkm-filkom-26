@@ -78,7 +78,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col items-center gap-3 border-t border-card-dark-2 pt-[18px] text-center">
           <p className="font-body text-[12px] text-footer-muted">
-            © 2026 LDKM FILKOM 2026
+            © LDKM FILKOM 2026
           </p>
         </div>
       </div>

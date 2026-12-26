@@ -311,11 +311,7 @@ function timeRange(item: RundownItem) {
 export default function RundownPage() {
   if (COMING_SOON) {
     return (
-      <ComingSoon
-        activeLabel="Rundown"
-        title="Rundown Segera Hadir"
-        description="Susunan acara lengkap LDKM FILKOM 2026 sedang disiapkan oleh panitia. Nantikan informasi jadwalnya di sini."
-      />
+      <ComingSoon activeLabel="Rundown" />
     );
   }
 

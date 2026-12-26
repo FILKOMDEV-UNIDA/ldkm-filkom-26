@@ -307,18 +307,25 @@ function Pixel({ rect }: { rect: PixelRect }) {
   return <rect transform={`translate(${x} ${y})`} width={w} height={h} fill={fill} />;
 }
 
-export function WalkerStrip() {
+function WalkerStripSvg({
+  width,
+  idSuffix,
+}: {
+  width: number;
+  idSuffix: string;
+}) {
+  const clipId = `walker-strip-clip-${idSuffix}`;
   return (
     <svg
-      width={1280}
+      width={width}
       height={88}
-      viewBox="0 0 1280 88"
+      viewBox={`0 0 ${width} 88`}
       aria-hidden="true"
       className="h-auto w-full"
     >
       <defs>
-        <clipPath id="walker-strip-clip">
-          <rect width={1280} height={88} />
+        <clipPath id={clipId}>
+          <rect width={width} height={88} />
         </clipPath>
       </defs>
       <style>{`
@@ -339,7 +346,7 @@ export function WalkerStrip() {
           [class^="walker-strip-mover-"] { animation: none; }
         }
       `}</style>
-      <g clipPath="url(#walker-strip-clip)">
+      <g clipPath={`url(#${clipId})`}>
         <Pixel rect={baseLine} />
         <g className="walker-strip-ground">
           {groundDashes.map((rect, i) => (
@@ -380,5 +387,18 @@ export function WalkerStrip() {
         ))}
       </g>
     </svg>
+  );
+}
+
+export function WalkerStrip() {
+  return (
+    <>
+      <div className="sm:hidden">
+        <WalkerStripSvg width={560} idSuffix="mobile" />
+      </div>
+      <div className="hidden sm:block">
+        <WalkerStripSvg width={1280} idSuffix="desktop" />
+      </div>
+    </>
   );
 }
